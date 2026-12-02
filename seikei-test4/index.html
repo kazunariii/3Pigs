@@ -1,0 +1,464 @@
+<title>政経 小テスト④ 対策</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study handout for tomorrow's quiz
+   IDEA the teacher's printed handout with red-pen answers, plus the student's red sheet (赤シート) that hides them
+   PICTURE a 60-minute study track at the top; per-part diagrams drawn as HTML (timeline, org chart, flowcharts, tables)
+   COLOUR white paper, black ink, teacher red for answers, blue pen for structure, pale tints as zones
+   TYPE Zen Kaku Gothic New 900 headings + BIZ UDPGothic body
+   LAYOUT title + track across the top; each part is a band: heading row with audio, then two-column diagrams that stack under 700px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b606b,#a3a8b3);
+--line:light-dark(#d9dce3,#2d3038);--red:light-dark(#d42a2a,#ff6f6f);--redS:light-dark(#fdeaea,#3a1d1f);
+--blue:light-dark(#1f4fd1,#86a8ff);--blueS:light-dark(#e8eefd,#1b2440);--panel:light-dark(#f6f7f9,#1a1c22);
+--yel:light-dark(#fff3b0,#4a4214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:900;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+.k{color:var(--red);font-weight:700;border-radius:3px;transition:background .15s}
+.redsheet .k{color:transparent;background:var(--red);cursor:pointer}
+.redsheet .k.open{color:var(--red);background:var(--redS)}
+.b{color:var(--blue);font-weight:700}
+.mute{color:var(--mute);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.btn{font:700 15px/1 inherit;font-family:inherit;border:2px solid var(--red);color:var(--red);background:var(--bg);border-radius:10px;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn[aria-pressed=true]{background:var(--red);color:#fff}
+.btn.blue{border-color:var(--blue);color:var(--blue)}
+.track{display:flex;margin-top:24px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.track a{display:block;padding:12px 10px;color:inherit;text-decoration:none;border-right:1px solid var(--line);min-height:92px}
+.track a:last-child{border-right:0}
+.track a:hover{background:var(--panel)}
+.track b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:22px;white-space:nowrap}
+.track span{font-size:13px;display:block;line-height:1.4}
+.t1{background:var(--redS)}.t2{background:var(--blueS)}.t3{background:var(--redS)}.t4{background:var(--blueS)}.t5{background:var(--yel)}
+.full{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px;padding:14px 16px;background:var(--panel);border-radius:12px}
+audio{width:min(100%,420px);height:40px}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sticky .wrap{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.sticky nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px}
+.sticky nav a{color:var(--ink)}
+.sticky .btn{padding:8px 12px;min-height:36px;margin-left:auto}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.num{display:inline-block;background:var(--ink);color:var(--bg);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:6px 10px;border-radius:6px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card.tint{background:var(--panel);border-color:transparent}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .y{font:900 20px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--blue);white-space:nowrap}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trio .card{text-align:center;padding:14px 10px}
+.trio svg{width:56px;height:56px;display:block;margin:0 auto 6px;color:var(--ink)}
+.old{font-size:14px;color:var(--mute);text-decoration:line-through}
+.arrow{color:var(--red);font-weight:700}
+.new{font:900 26px/1.2 "Zen Kaku Gothic New",sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.dots i{width:16px;height:16px;border-radius:3px;background:var(--mute);opacity:.55}
+.dots.n i{background:var(--blue);opacity:1}
+.cmp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.cmp .big{font:900 34px/1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+.stackbar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.stackbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.flowrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;background:var(--bg);text-align:center}
+.box.r{border-color:var(--red)}.box.b{border-color:var(--blue);color:var(--ink)}
+.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.flag{width:64px;height:44px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.quote{border-left:4px solid var(--red);padding:4px 0 4px 12px;margin:8px 0;font-weight:700}
+.honshi{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:520px;margin:0 auto}
+.lvl{border:2px solid var(--ink);border-radius:10px;padding:10px;text-align:center;font-weight:700;background:var(--bg)}
+.link{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;padding:8px 0 8px 18px;margin-left:24px;border-left:3px solid var(--blue)}
+.link.r{border-left-color:var(--red)}
+.link>b{font-size:22px;color:var(--blue)}.link.r>b{color:var(--red)}
+.org{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.org .lvl small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.mid{display:grid;gap:8px;font-size:14px;font-weight:700}
+.mid .ar{border-radius:6px;padding:4px 6px}
+.ar.toL{background:var(--blueS);color:var(--blue)}.ar.toR{background:var(--redS);color:var(--red)}
+.up{font-size:14px;font-weight:700;color:var(--mute);padding:6px 0}
+.res{grid-column:1/-1;background:var(--panel);border-color:var(--ink)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.branches .card{border-top:6px solid var(--blue)}
+.branches .card:nth-child(3){border-top-color:var(--red)}
+.trigger{background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px;font-weight:700;text-align:center}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;margin-left:6px;border:1px solid currentColor;white-space:nowrap}
+.f50{color:var(--blue)}.f3{color:var(--red)}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tree .card{border-width:2px}
+.tree .c50{border-color:var(--blue)}.tree .c3{border-color:var(--red)}
+.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.sub div{background:var(--panel);border-radius:8px;padding:8px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font:900 28px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--red);white-space:nowrap}
+.fact span{font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.q p{font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+.opts input{margin-top:5px;flex:none}
+.opts label.ok{border-color:#1a9a4a;background:color-mix(in srgb,#1a9a4a 12%,transparent)}
+.opts label.ng{border-color:var(--red);background:var(--redS)}
+.exp{margin-top:8px;font-size:15px;color:var(--mute)}
+.score{font:900 40px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+ul.pts{margin:0;padding-left:1.2em}
+ul.pts li{margin-bottom:6px}
+@media(max-width:820px){.trio{grid-template-columns:minmax(0,1fr)}.trio .card{display:grid;grid-template-columns:56px minmax(0,1fr);text-align:left;gap:4px 12px;align-items:center}.trio svg{grid-row:span 3;margin:0}}
+@media(max-width:700px){.grid2,.branches,.tree,.opts{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.track{flex-wrap:wrap}.track a{flex:1 1 33%!important;border-bottom:1px solid var(--line);min-height:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:2px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;flex:none}.org{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.org .mid{grid-column:1/-1;grid-row:2}.sticky nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>政経 小テスト④ 対策ノート</h1>
+      <div class="chips"><span class="chip">プリント 8・15・16・17</span><span class="chip">10分・20問・マーク</span><span class="chip">B組 12/3(木) 4時間目</span></div>
+    </div>
+    <button class="btn" id="rs" aria-pressed="false">赤シートで隠す</button>
+  </div>
+  <p class="mute" style="margin-top:12px">赤い字が答えになるところ。「赤シートで隠す」を押すと赤字が隠れ、タップすると1つずつ表示されます。</p>
+  <div class="track" aria-label="60分の学習プラン">
+    <a href="#p0" style="flex:5"><b>5分</b><span>導入を聴く</span></a>
+    <a href="#p1" class="t1" style="flex:12"><b>12分</b><span>① 行政改革<br>プリント8</span></a>
+    <a href="#p2" class="t2" style="flex:8"><b>8分</b><span>② 地方自治の基本<br>プリント15</span></a>
+    <a href="#p3" class="t3" style="flex:12"><b>12分</b><span>③ 首長と議会<br>プリント16</span></a>
+    <a href="#p4" class="t4" style="flex:13"><b>13分</b><span>④ 住民参加<br>プリント17</span></a>
+    <a href="#test" class="t5" style="flex:10"><b>10分</b><span>模擬テスト<br>20問</span></a>
+  </div>
+  <div class="full" id="p0">
+    <div><b>音声授業（全編 19分）</b><div class="mute">各パートの音声は、それぞれの見出しの横にもあります。</div></div>
+    <audio controls preload="none" src="audio/lecture_full.mp3"></audio>
+    <span class="mute">導入だけ：</span><audio controls preload="none" src="audio/part0_intro.mp3" style="width:min(100%,260px)"></audio>
+  </div>
+</div></header>
+
+<div class="sticky"><div class="wrap">
+  <nav><a href="#p1">①行政改革</a><a href="#p2">②地方自治</a><a href="#p3">③首長と議会</a><a href="#p4">④住民参加</a><a href="#test">模擬テスト</a><a href="#facts">数字まとめ</a></nav>
+  <button class="btn" id="rs2" aria-pressed="false">赤シート</button>
+</div></div>
+
+<!-- PART 1 -->
+<section class="band" id="p1"><div class="wrap">
+  <div class="head"><div><span class="num">PART 1 · プリント8</span><h2>行政改革：国の仕事をスリムに</h2></div><audio controls preload="none" src="audio/part1.mp3"></audio></div>
+  <p>目的は <span class="k">規制緩和</span> など行政の範囲の見直しと、<span class="k">財政赤字</span> の解消。流れを年表でつかもう。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>年表でつかむ行政改革</h3>
+      <ul class="tl">
+        <li><span class="y">1961</span><span><b>臨時行政調査会</b>（臨調・りんちょう）。総理府の諮問機関。</span></li>
+        <li><span class="y">1981</span><span><span class="k">第二次</span>臨時行政調査会 → <b>三公社の民営化</b>（NTT・JT・JR）</span></li>
+        <li><span class="y">2001</span><span><span class="k">省庁再編</span>（橋本内閣の決定）。<span class="k">独立行政法人</span> の制度が始まる。</span></li>
+        <li><span class="y">2001〜</span><span><span class="k">小泉</span>内閣「<span class="k">聖域</span>なき構造改革」→ 特殊法人の廃止・民営化</span></li>
+        <li><span class="y">2004</span><span>国立大学の <span class="k">独立法人</span>化（国立大学法人）</span></li>
+        <li><span class="y">2005</span><span><span class="k">道路四公団</span> の民営化 → 6つの会社</span></li>
+        <li><span class="y">2007</span><span><span class="k">郵政</span>民営化（2003年4月に日本郵政公社 → 07年に民営化）</span></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:20px">
+      <div>
+        <h3>第二次臨調の「三公社」民営化</h3>
+        <div class="trio">
+          <div class="card"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 20c0-6 6-9 14-9s14 3 14 9l-6 2-2-5h-12l-2 5z" fill="currentColor"/><rect x="12" y="26" width="32" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="28" cy="36" r="5" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="old">日本電信電話公社</div><div class="arrow">↓</div><div class="new k">NTT</div></div>
+          <div class="card"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="30" width="34" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><rect x="34" y="30" width="8" height="8" fill="currentColor"/><path d="M46 28c3-4-1-7 2-11M50 28c3-4-1-7 2-11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div class="old">日本専売公社（たばこ・塩）</div><div class="arrow">↓</div><div class="new k">JT</div></div>
+          <div class="card"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="8" width="32" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="14" width="22" height="11" rx="2" fill="currentColor"/><circle cx="20" cy="34" r="2.6" fill="currentColor"/><circle cx="36" cy="34" r="2.6" fill="currentColor"/><path d="M16 44l-5 7M40 44l5 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><div class="old">日本国有鉄道（国鉄）</div><div class="arrow">↓</div><div class="new k">JR</div></div>
+        </div>
+      </div>
+      <div class="card tint">
+        <h3>2001年 省庁再編</h3>
+        <div class="cmp">
+          <span class="big">1府<span class="k">22</span></span><div class="dots" aria-hidden="true"></div>
+          <span class="big">1府<span class="k">12</span></span><div class="dots n" aria-hidden="true"></div>
+        </div>
+        <ul class="pts" style="margin-top:10px">
+          <li>総理府 → <span class="k">内閣府</span>（各省より<b>格上</b>。政治家主導のため）</li>
+          <li><span class="k">大蔵</span>省 → <span class="k">財務</span>省</li>
+          <li>金融監督の権限 → 内閣府の外局 <span class="k">金融庁</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>特殊法人と独立行政法人のちがい</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>特殊法人</th><th>独立行政法人</th></tr></thead>
+        <tbody>
+          <tr><th>例</th><td>NHK・JRA・日本年金機構</td><td>国立博物館 など</td></tr>
+          <tr><th>しくみ</th><td>国が公益目的で<b>法律</b>により設立</td><td>省庁から<span class="k">現業</span>・サービス部門を切り離す</td></tr>
+          <tr><th>資金調達</th><td>国の保証あり</td><td>国の保証<span class="k">なし</span>（民間と同じ）</td></tr>
+          <tr><th>税金</th><td>—</td><td>法人税・固定資産税の<span class="k">納税義務</span>あり</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mute" style="margin-top:8px">特殊法人は官僚の <span class="k">天下り</span> 先で、財政赤字の原因とされた。</p>
+    </div>
+    <div class="card">
+      <h3>特殊法人等整理合理化計画（小泉内閣）</h3>
+      <p>77特殊法人＋86認可法人を3つの形に</p>
+      <div class="stackbar" aria-label="17・45・38の内訳">
+        <div style="flex:17;background:#6b7280">17</div>
+        <div style="flex:45;background:var(--red)">45</div>
+        <div style="flex:38;background:var(--blue)">38</div>
+      </div>
+      <div class="legend"><span><i style="background:#6b7280"></i>統廃合 17</span><span><i style="background:var(--red)"></i>民営化 45（最多）</span><span><i style="background:var(--blue)"></i>独立行政法人化 38</span></div>
+      <h3 style="margin-top:18px">道路四公団の民営化（2005年）</h3>
+      <div class="flowrow"><span class="box">道路四公団</span><span class="arrow">→</span><span class="box r"><span class="k">6</span>つの会社</span></div>
+      <p class="mute" style="margin-top:6px">東日本・中日本・西日本・首都高速・阪神高速・本州四国連絡高速。借金は独立行政法人が引き継ぐ。</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">そのほか：<b>地方分権</b> の推進（反対語は <span class="k">中央集権国家</span>）。</p>
+</div></section>
+
+<!-- PART 2 -->
+<section class="band" id="p2"><div class="wrap">
+  <div class="head"><div><span class="num">PART 2 · プリント15</span><h2>地方自治の基本：人物と「本旨」</h2></div><audio controls preload="none" src="audio/part2.mp3"></audio></div>
+  <p>地方自治＝地域の住民が、自らの意思にもとづいて地域の政治を自主的に運営するしくみ。</p>
+  <div class="grid2">
+    <div style="display:grid;gap:16px">
+      <div class="card person">
+        <svg class="flag" viewBox="0 0 60 40" aria-label="イギリス"><rect width="60" height="40" fill="#1f3a93"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg>
+        <div><h3 style="margin:0"><span class="k">ブライス</span>（イギリス）</h3><div class="mute">『<span class="k">近代民主政治</span>』</div>
+        <div class="quote">「地方自治は <span class="k">民主主義の学校</span> である」</div>
+        <div class="mute">住民は地方自治に参加して、民主主義を肌で学べる。</div></div>
+      </div>
+      <div class="card person">
+        <svg class="flag" viewBox="0 0 60 40" aria-label="フランス"><rect width="20" height="40" fill="#0055a4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ef4135"/></svg>
+        <div><h3 style="margin:0"><span class="k">トクヴィル</span>（フランス）</h3><div class="mute">『<span class="k">アメリカの民主政治</span>』（デモクラシー）</div>
+        <div class="quote">「地方自治制度の自由に対する関係は、<span class="k">小学校</span> の学問に対するそれと同じ」</div>
+        <div class="mute">ブライス＝学校、トクヴィル＝小学校。国・本・言葉の組合せに注意。</div></div>
+      </div>
+    </div>
+    <div class="card tint">
+      <h3>憲法92条「<span class="k">地方自治の本旨</span>」＝2つの要素</h3>
+      <div class="honshi">
+        <div class="lvl">国家</div>
+        <div class="link"><b>✕</b><div><span class="k">団体</span>自治：国家からの <b>干渉を受けず</b>、独立して自ら意思を決定</div></div>
+        <div class="lvl" style="border-color:var(--blue)">地方公共団体<br><small class="mute" style="font-weight:400">憲法・法律上の呼び名（通称は「地方自治体」）</small></div>
+        <div class="link r"><b>↑</b><div><span class="k">住民</span>自治：地域住民の <b>意思と責任</b> で政治を行う</div></div>
+        <div class="lvl">住民</div>
+      </div>
+      <p class="mute" style="margin-top:12px">団体自治＝国に<b>対する</b>自治／住民自治＝住民<b>による</b>自治</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>憲法の条文</h3>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><th>92条</th><td>地方自治の本旨（法律で定める）</td></tr>
+          <tr><th>93条</th><td>首長・議員などの <span class="k">直接選挙</span></td></tr>
+          <tr><th>94条</th><td>財産管理・行政執行・<span class="k">条例制定</span></td></tr>
+          <tr><th>95条</th><td>地方自治<b>特別法</b>の住民投票（→PART4）</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px"><span class="k">シビル・ミニマム</span>：住民が健康で文化的な生活をおくるために必要な公的サービスの水準。</p>
+    </div>
+    <div class="card">
+      <h3>戦前（明治）はどうだった？</h3>
+      <ul class="pts">
+        <li>市制・町村制（<b>1888</b>年）、府県制（<b>1890</b>年）</li>
+        <li>明治憲法に <span class="k">地方自治</span> の規定 <b>なし</b></li>
+        <li>知事は天皇が任命した <span class="k">内務省</span> の官僚が派遣され、内務大臣が監督 → <b>中央集権的</b></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- PART 3 -->
+<section class="band" id="p3"><div class="wrap">
+  <div class="head"><div><span class="num">PART 3 · プリント16</span><h2>首長と議会：数字の宝庫</h2></div><audio controls preload="none" src="audio/part3.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card tint">
+      <h3><span class="k">二元代表制</span>：住民が首長と議員の両方を直接選ぶ</h3>
+      <div class="org">
+        <div class="lvl">首長<small>執行機関（知事・市町村長）</small></div>
+        <div class="mid">
+          <div class="ar toR">解散・<span class="k">拒否権</span> →</div>
+          <div class="ar toL">← <span class="k">不信任決議</span></div>
+        </div>
+        <div class="lvl">議会<small>議決機関（一院制）</small></div>
+        <div class="up">↑ 選挙</div><div></div><div class="up">↑ 選挙</div>
+        <div class="lvl res">住民</div>
+      </div>
+      <p style="margin-top:12px">不信任と解散 → <span class="k">議院内閣</span>制的な面。<br>首長は住民の <span class="k">直接</span> 選挙・拒否権あり → 全体としては <span class="k">大統領</span>制的。</p>
+    </div>
+    <div class="card">
+      <h3>任期と被選挙権</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>任期</th><th>被選挙権</th></tr></thead>
+        <tbody>
+          <tr><th>地方議会議員</th><td><span class="k">4</span>年</td><td>満<span class="k">25</span>歳以上</td></tr>
+          <tr><th>都道府県知事</th><td><span class="k">4</span>年</td><td>満<span class="k">30</span>歳以上</td></tr>
+          <tr><th>市町村長</th><td><span class="k">4</span>年</td><td>満<span class="k">25</span>歳以上</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mute" style="margin-top:8px">知事だけ30歳。副知事・副市町村長は、首長が <b>議会の同意</b> を得て任命。</p>
+      <h3 style="margin-top:14px">政令指定都市</h3>
+      <p>法定要件は人口 <span class="k">50</span>万人以上。実際は <span class="k">100</span>万人以上（近い将来こえる見込みの80万人以上）。<br><span class="mute">東京23区は政令指定都市ではない／神奈川県は横浜・川崎・相模原の3市。</span></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>行政委員会（首長から独立）</h3>
+    <div class="chips" style="margin-top:0">
+      <span class="chip"><span class="k">選挙管理</span>委員会</span>
+      <span class="chip"><span class="k">公安</span>委員会<span class="tag f3">都道府県のみ</span></span>
+      <span class="chip"><span class="k">監査</span>委員</span>
+      <span class="chip"><span class="k">教育</span>委員会</span>
+      <span class="chip">人事（公平）委員会</span>
+      <span class="chip">労働委員会<span class="tag f3">都道府県のみ</span></span>
+      <span class="chip">収用委員会<span class="tag f3">都道府県のみ</span></span>
+      <span class="chip">農業委員会<span class="tag f50">市町村のみ</span></span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">不信任決議のあと：首長の3つの選択肢</h3>
+  <div class="trigger">議会が不信任決議 ＝ 議員の <span class="k">3分の2</span> 以上が出席し、その <span class="k">4分の3</span> 以上が賛成</div>
+  <div class="branches">
+    <div class="card"><b>① 10日以内に議会を解散</b><p class="mute" style="margin:6px 0 0">選挙後の議会で再び不信任（3分の2以上出席・<span class="k">過半数</span>賛成）→ 首長は失職</p></div>
+    <div class="card"><b>② 10日以内に辞職</b><p class="mute" style="margin:6px 0 0">50日以内に選挙が行われる</p></div>
+    <div class="card"><b>③ 何もしないで10日たつ</b><p class="mute" style="margin:6px 0 0">首長は <span class="k">失職</span></p></div>
+  </div>
+  <p style="margin-top:10px">首長の解散権は、不信任への対抗手段としてのみ使える。</p>
+
+  <div class="card tint" style="margin-top:16px">
+    <h3>拒否権（再議）</h3>
+    <div class="flowrow"><span class="box">議会の議決に異議</span><span class="arrow">→</span><span class="box b">首長が10日以内に拒否権</span><span class="arrow">→</span><span class="box r">議会が <span class="k">3分の2</span> 以上で再可決</span><span class="arrow">→</span><span class="box">拒否権は <span class="k">無効</span>・議決確定</span></div>
+    <p class="mute" style="margin-top:8px">3分の2が必要なのは条例・予算。その他の議決は過半数。</p>
+  </div>
+</div></section>
+
+<!-- PART 4 -->
+<section class="band" id="p4"><div class="wrap">
+  <div class="head"><div><span class="num">PART 4 · プリント17</span><h2>住民参加：直接請求権の表は満点を狙う</h2></div><audio controls preload="none" src="audio/part4.mp3"></audio></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>直接請求の種類</th><th>必要な署名</th><th>請求先</th><th>その後</th></tr></thead>
+    <tbody>
+      <tr><td data-l="種類"><b>条例の制定・改廃</b>（<span class="k">イニシアティブ</span>）</td><td data-l="署名" class="f50"><b>有権者の <span class="k">50分の1</span> 以上</b></td><td data-l="請求先"><span class="k">首長</span></td><td data-l="その後">首長が議会にかけ、結果を公表</td></tr>
+      <tr><td data-l="種類"><b>事務監査</b></td><td data-l="署名" class="f50"><b><span class="k">50分の1</span> 以上</b></td><td data-l="請求先"><span class="k">監査委員</span></td><td data-l="その後">結果を公表し、議会・首長に報告</td></tr>
+      <tr><td data-l="種類"><b>議会の解散</b>（<span class="k">リコール</span>）</td><td data-l="署名" class="f3"><b><span class="k">3分の1</span> 以上</b></td><td data-l="請求先"><span class="k">選挙管理委員会</span></td><td data-l="その後"><span class="k">住民投票</span>で過半数の同意 → 解散</td></tr>
+      <tr><td data-l="種類"><b>議員・首長の解職</b>（リコール）</td><td data-l="署名" class="f3"><b><span class="k">3分の1</span> 以上</b></td><td data-l="請求先"><span class="k">選挙管理委員会</span></td><td data-l="その後"><span class="k">住民投票</span>で過半数の同意 → 失職</td></tr>
+      <tr><td data-l="種類"><b>副知事・副市町村長などの解職</b></td><td data-l="署名" class="f3"><b><span class="k">3分の1</span> 以上</b></td><td data-l="請求先"><span class="k">首長</span></td><td data-l="その後"><span class="k">議会</span>で 3分の2以上出席・4分の3以上の同意 → 失職</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-top:24px">覚え方：「もの」は50分の1、「ひと」は3分の1</h3>
+  <div class="tree">
+    <div class="card c50"><b class="f50">もの（ルール・お金）→ 50分の1</b>
+      <div class="sub"><div>条例 → 首長へ</div><div>監査 → 監査委員へ</div></div></div>
+    <div class="card c3"><b class="f3">ひと（やめさせる）→ 3分の1</b>
+      <div class="sub"><div><b>選挙で選ばれた人</b>（議会・議員・首長）→ 選管へ → <b>住民投票</b></div><div><b>首長が任命した人</b>（副知事など）→ 首長へ → <b>議会</b></div></div></div>
+  </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="card">
+      <h3>住民投票（<span class="k">レファレンダム</span>）の3種類</h3>
+      <ol style="margin:0;padding-left:1.3em">
+        <li style="margin-bottom:8px"><b>地方自治特別法の住民投票</b>（憲法<span class="k">95</span>条）：1つの自治体だけに適用される特別法は、その <span class="k">住民</span> の投票で過半数の同意がなければ国会は制定できない。例：<span class="k">広島平和記念都市建設法</span>（1949）</li>
+        <li style="margin-bottom:8px"><b>解散・解職の住民投票</b>（地方自治法76〜85条）</li>
+        <li><b>地域の争点の住民投票</b>（住民投票<b>条例</b>による）：結果に <span class="k">法的拘束力</span> は <b>ない</b></li>
+      </ol>
+      <h3 style="margin-top:14px">住民運動から生まれた条例</h3>
+      <p>公害防止条例、<span class="k">環境アセスメント</span>条例、<span class="k">情報公開</span>条例、<span class="k">オンブズマン</span>（オンブズパーソン）条例</p>
+    </div>
+    <div class="card">
+      <h3>住民投票の「初めて」年表</h3>
+      <ul class="tl">
+        <li><span class="y">1996</span><span>新潟県<span class="k">巻町</span>：原発建設、条例による全国初の住民投票（反対61%）</span></li>
+        <li><span class="y">1996</span><span>沖縄県：米軍基地縮小（賛成89%）</span></li>
+        <li><span class="y">2001</span><span>埼玉県上尾市：<b>合併</b>を問う初の住民投票</span></li>
+        <li><span class="y">2002</span><span>滋賀県米原町：<span class="k">永住外国人</span>が初めて投票</span></li>
+        <li><span class="y">2002</span><span>秋田県岩城町：<span class="k">18歳</span>が初めて投票</span></li>
+        <li><span class="y">2003</span><span>長野県平谷村：<b>中学生</b>が投票</span></li>
+        <li><span class="y">2003</span><span>北海道奈井江町：<b>小学5年生以上</b>が投票</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- FACTS -->
+<section class="band" id="facts" style="background:var(--panel)"><div class="wrap">
+  <div class="head"><div><span class="num">直前チェック</span><h2>これだけは覚える数字</h2></div><audio controls preload="none" src="audio/part5_review.mp3"></audio></div>
+  <div class="facts">
+    <div class="fact"><b>22 → 12</b><span>2001年 省庁再編（1府22省庁→1府12省庁）</span></div>
+    <div class="fact"><b>30歳</b><span>知事の被選挙権（議員・市町村長は25歳）</span></div>
+    <div class="fact"><b>4年</b><span>首長・議員の任期</span></div>
+    <div class="fact"><b>2/3・3/4</b><span>不信任決議：出席2/3以上・賛成3/4以上</span></div>
+    <div class="fact"><b>10日</b><span>解散・辞職の期限／拒否権の期限</span></div>
+    <div class="fact"><b>2/3</b><span>拒否権のあと、条例・予算の再可決</span></div>
+    <div class="fact"><b>1/50</b><span>条例の制定・改廃、事務監査の請求</span></div>
+    <div class="fact"><b>1/3</b><span>解散・解職（リコール）の請求</span></div>
+    <div class="fact"><b>45</b><span>整理合理化計画で民営化（統廃合17・独法38）</span></div>
+    <div class="fact"><b>6社</b><span>道路四公団の民営化（2005年）</span></div>
+  </div>
+</div></section>
+
+<!-- TEST -->
+<section class="band" id="test"><div class="wrap">
+  <div class="head"><div><span class="num">模擬テスト · 10分</span><h2>本番形式で20問</h2></div><span class="mute">前回の小テスト③と同じ「正しいものはどれか」形式</span></div>
+  <form id="quiz"></form>
+  <div class="bar"><button class="btn" type="submit" form="quiz">採点する</button><button class="btn blue" type="button" id="reset">もう一度</button><span id="out" class="mute">全問選んでから採点しよう</span></div>
+</div></section>
+
+<script>
+{
+const Q=[
+["第二次臨時行政調査会（1981年〜）のもとで民営化された公社と新しい会社の組合せとして正しいものはどれか。",["日本専売公社－JR","日本電信電話公社－NTT","日本国有鉄道－JT","日本郵政公社－NTT"],1,"電話＝NTT、たばこ（専売）＝JT、国鉄＝JR。郵政は2007年。"],
+["2001年の中央省庁再編について正しいものはどれか。",["1府22省庁を1府12省庁に再編した","1府12省庁を1府22省庁に増やした","大蔵省は金融庁に名前を変えた","内閣府は各省庁より格下に置かれた"],0,"大蔵省→財務省。内閣府は各省より格上。"],
+["独立行政法人が特殊法人と異なる点として正しいものはどれか。",["国が法律によって設立し運営する","資金調達に国の保証が得られる","NHKやJRAが代表例である","法人税などの納税義務が生じる"],3,"独法は国の保証なし・納税義務あり。NHK・JRAは特殊法人。"],
+["「聖域なき構造改革」をスローガンに特殊法人の廃止・民営化を進めた内閣はどれか。",["中曽根内閣","橋本内閣","小泉内閣","田中内閣"],2,"小泉内閣。省庁再編の決定は橋本内閣。"],
+["出来事と年の組合せとして正しいものはどれか。",["国立大学の法人化－2001年","道路四公団の民営化－2005年","郵政民営化－1987年","第二次臨調の設置－1961年"],1,"国立大学2004年、郵政07年、第二次臨調1981年（1961年は第一次）。"],
+["特殊法人等整理合理化計画で、最も多い45法人が該当した整理の形はどれか。",["独立行政法人化","統廃合","廃止","民営化"],3,"統廃合17・民営化45・独立行政法人化38。"],
+["人物と内容の組合せとして正しいものはどれか。",["ブライス－「地方自治は民主主義の学校である」","トクヴィル－『近代民主政治』","ブライス－フランスの政治家","トクヴィル－「地方自治は民主主義の学校である」"],0,"ブライス（英）『近代民主政治』／トクヴィル（仏）『アメリカの民主政治』"],
+["地方自治の本旨のうち「団体自治」の説明として正しいものはどれか。",["地域の政治が住民の意思と責任で行われる","住民が首長と議員を直接選ぶ","地方公共団体が国家の干渉を受けず独立して意思決定する","住民に必要な公的サービスの最低水準"],2,"①は住民自治、②は二元代表制、④はシビル・ミニマム。"],
+["憲法の条文と内容の組合せとして正しいものはどれか。",["92条－首長・議員の直接選挙","93条－地方自治の本旨","94条－条例の制定","95条－首長の拒否権"],2,"92条本旨、93条直接選挙、94条条例制定、95条特別法の住民投票。"],
+["シビル・ミニマムの説明として正しいものはどれか。",["地方議会の最低定数","首長の最低年齢","住民投票の最低投票率","住民が健康で文化的な生活をおくるために必要な公的サービスの水準"],3,"プリント15の④。"],
+["戦前の地方制度について正しいものはどれか。",["明治憲法に地方自治の規定があった","知事は住民の直接選挙で選ばれた","知事は内務省の官僚が派遣され、内務大臣の監督を受けた","府県制は1888年に制定された"],2,"規定なし・官選知事。市制町村制1888、府県制1890。"],
+["被選挙権の組合せとして正しいものはどれか。",["都道府県知事－満25歳以上","市町村長－満30歳以上","都道府県知事－満35歳以上","地方議会議員－満25歳以上"],3,"知事だけ30歳、ほかは25歳。"],
+["政令指定都市について正しいものはどれか。",["法定要件は人口50万人以上である","法定要件は人口100万人以上である","東京23区は政令指定都市である","神奈川県には政令指定都市がない"],0,"法定50万、実際は100万（見込み80万）。神奈川は横浜・川崎・相模原。"],
+["首長と議会の関係について正しいものはどれか。",["二元代表制とは住民が首長だけを直接選ぶしくみである","首長は直接選挙で選ばれ拒否権をもつなど、全体として大統領制的である","首長はいつでも自由に議会を解散できる","首長は議会の中から選ばれる"],1,"解散は不信任への対抗手段としてのみ。"],
+["議会が首長の不信任決議をするための要件として正しいものはどれか。",["過半数の出席・過半数の賛成","3分の2以上の出席・過半数の賛成","3分の2以上の出席・4分の3以上の賛成","4分の3以上の出席・3分の2以上の賛成"],2,"出席2/3・賛成3/4。解散後の2度目は2/3出席・過半数。"],
+["不信任決議を受けた首長について正しいものはどれか。",["10日以内に議会を解散できる","30日以内であれば辞職できる","何もしなければ職にとどまれる","解散後の議会での2度目の不信任は4分の3の賛成が必要"],0,"何もしないで10日たつと失職。2度目は過半数。"],
+["首長の拒否権のあと、条例・予算について議会が再可決するのに必要な賛成はどれか。",["出席議員の過半数","出席議員の3分の2以上","出席議員の4分の3以上","議員全員"],1,"3分の2で再可決→拒否権は無効。"],
+["直接請求の組合せとして正しいものはどれか。",["条例の制定・改廃－3分の1－選挙管理委員会","議会の解散－50分の1－首長","副知事の解職－3分の1－選挙管理委員会","事務監査－50分の1－監査委員"],3,"条例:1/50・首長／解散:1/3・選管／副知事:1/3・首長。"],
+["議員・首長の解職請求（リコール）について正しいものはどれか。",["住民投票で過半数の同意があれば失職する","請求先は首長である","有権者の50分の1以上の署名が必要","イニシアティブとよばれる"],0,"1/3以上・選管・住民投票。イニシアティブは条例の請求。"],
+["住民投票について正しいものはどれか。",["住民投票条例による住民投票の結果には法的拘束力がある","地方自治特別法の住民投票は首長が実施を決める","1996年、新潟県巻町で条例にもとづく全国初の住民投票が行われた","永住外国人が投票したことは一度もない"],2,"法的拘束力なし。2002年米原町で永住外国人が初めて投票。"]
+];
+const M="①②③④";
+const f=document.getElementById('quiz'),out=document.getElementById('out');
+f.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p>問${i+1}　${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="a${i}" value="${j}"><span>${M[j]} ${o}</span></label>`).join('')}</div><div class="exp" hidden></div></div>`).join('');
+f.addEventListener('submit',e=>{e.preventDefault();let s=0,miss=[];
+ Q.forEach((q,i)=>{const sel=f.querySelector(`input[name=a${i}]:checked`),box=document.getElementById('q'+i),labs=box.querySelectorAll('label'),ex=box.querySelector('.exp');
+  labs.forEach(l=>l.classList.remove('ok','ng'));labs[q[2]].classList.add('ok');
+  const v=sel?+sel.value:-1;if(v===q[2])s++;else{miss.push(i+1);if(v>=0)labs[v].classList.add('ng')}
+  ex.hidden=false;ex.textContent=`正解 ${M[q[2]]}：${q[3]}`;});
+ out.innerHTML=`<span class="score">${s}</span> / 20`+(miss.length?`　<span class="mute">見直し：問${miss.join('・')}</span>`:'　満点！');
+});
+document.getElementById('reset').onclick=()=>{f.reset();f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ng'));f.querySelectorAll('.exp').forEach(x=>x.hidden=true);out.textContent='全問選んでから採点しよう';document.getElementById('q0').scrollIntoView({behavior:'smooth'})};
+const btns=[document.getElementById('rs'),document.getElementById('rs2')];
+btns.forEach(b=>b.onclick=()=>{const on=document.body.classList.toggle('redsheet');btns.forEach(x=>x.setAttribute('aria-pressed',on));document.querySelectorAll('.k.open').forEach(k=>k.classList.remove('open'))});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&document.body.classList.contains('redsheet'))k.classList.toggle('open')});
+document.querySelectorAll('.dots').forEach((d,i)=>{d.innerHTML='<i></i>'.repeat(i?12:22)});
+}
+</script>
