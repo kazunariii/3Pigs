@@ -2,8 +2,8 @@ import os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from script import PARTS
 DIC='/var/lib/mecab/dic/open-jtalk/naist-jdic'
-VOICE='/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice'
-work=os.path.join(os.path.dirname(__file__),'wav'); os.makedirs(work,exist_ok=True)
+VOICE=os.environ.get('VOICE',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','voices','tohoku-f01-happy.htsvoice'))
+work=os.environ.get('WORK','/tmp/tts_wav_'+str(os.getpid())); os.makedirs(work,exist_ok=True)
 out=sys.argv[1]
 def sil(path,sec):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i','anullsrc=r=48000:cl=mono','-t',str(sec),'-c:a','pcm_s16le',path],check=True)
@@ -15,7 +15,7 @@ for name,text in PARTS.items():
         for sent in [s for s in re.split(r'(?<=。)',para) if s.strip()]:
             i+=1; t=f'{work}/{name}_{i:03d}.txt'; w=f'{work}/{name}_{i:03d}.wav'
             open(t,'w').write(sent.strip()+'\n')
-            subprocess.run(['open_jtalk','-x',DIC,'-m',VOICE,'-r','1.0','-fm','0','-a','0.55','-ow',w,'-ot',w+'.trc',t],check=True)
+            subprocess.run(['open_jtalk','-x',DIC,'-m',VOICE,'-r','1.05','-fm','1.5','-a','0.55','-ow',w,'-ot',w+'.trc',t],check=True)
             files+= [w,f'{work}/s_short.wav']
         files.append(f'{work}/s_long.wav')
     lst=f'{work}/{name}.list'; open(lst,'w').write(''.join(f"file '{f}'\n" for f in files))
