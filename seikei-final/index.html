@@ -1,0 +1,792 @@
+<title>政経 期末テスト対策</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: the term-end study book for prints 8–19
+   IDEA the teacher's handout with red-pen answers and the student's red sheet, bound into one review book
+   PICTURE a range map of the 12 prints in 3 units with their audio; per-topic diagrams drawn as HTML (pyramid, flows, matrix, age line)
+   COLOUR white paper, black ink, teacher red for answers, blue pen for structure, pale tints as zones
+   TYPE Zen Kaku Gothic New 900 headings + BIZ UDPGothic body
+   LAYOUT title + range map across the top; each unit a band; practice (一問一答, 選択, 論述) at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b606b,#a3a8b3);
+--line:light-dark(#d9dce3,#2d3038);--red:light-dark(#d42a2a,#ff6f6f);--redS:light-dark(#fdeaea,#3a1d1f);
+--blue:light-dark(#1f4fd1,#86a8ff);--blueS:light-dark(#e8eefd,#1b2440);--panel:light-dark(#f6f7f9,#1a1c22);
+--yel:light-dark(#fff3b0,#4a4214);--grn:light-dark(#178a43,#5fd38f);--grnS:light-dark(#e6f6ec,#173322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:900;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+.k{color:var(--red);font-weight:700;border-radius:3px;transition:background .15s}
+.redsheet .k{color:transparent;background:var(--red);cursor:pointer}
+.redsheet .k.open{color:var(--red);background:var(--redS)}
+.mute{color:var(--mute);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.btn{font:700 15px/1 inherit;font-family:inherit;border:2px solid var(--red);color:var(--red);background:var(--bg);border-radius:10px;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn[aria-pressed=true]{background:var(--red);color:#fff}
+.btn.blue{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.map{display:grid;grid-template-columns:4fr 6fr 5fr;gap:10px;margin-top:22px}
+.unit{border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
+.u1{background:var(--yel)}.u2{background:var(--blueS)}.u3{background:var(--redS)}
+.unit h3{margin:0;font-size:20px}
+.prints{display:flex;flex-wrap:wrap;gap:6px}
+.prints a{display:grid;place-items:center;width:42px;height:52px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font:900 16px/1 "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:none}
+.prints a:hover{border-color:var(--ink)}
+.tracks{display:grid;gap:6px}
+.trk{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;font-size:14px}
+.trk b{font-size:14px}
+audio{width:100%;height:36px}
+.head audio{width:min(100%,380px)}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sticky .wrap{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.sticky nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px}
+.sticky nav a{color:var(--ink)}
+.sticky .btn{padding:8px 12px;min-height:36px;margin-left:auto}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.num{display:inline-block;background:var(--ink);color:var(--bg);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:6px 10px;border-radius:6px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stack-gap{display:grid;gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card.tint{background:var(--panel);border-color:transparent}
+.mt{margin-top:20px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .y{font:900 19px/1.35 "Zen Kaku Gothic New",sans-serif;color:var(--blue);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+.flowrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;background:var(--bg);text-align:center}
+.box.r{border-color:var(--red)}.box.b{border-color:var(--blue)}
+.arrow{color:var(--red);font-weight:700}
+.pyr{display:grid;gap:6px}
+.pyr div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.pyr .bar{height:30px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;min-width:3.2em}
+.pyr .lab{font-weight:700}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cases .card{border-top:6px solid var(--red)}
+.cases .who{font:900 22px/1.2 "Zen Kaku Gothic New",sans-serif}
+.age{position:relative;height:96px;margin:10px 6px 4px}
+.age .ln{position:absolute;left:0;right:0;top:44px;height:4px;background:var(--line);border-radius:2px}
+.age .t{position:absolute;top:30px;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}
+.age .t i{display:block;width:14px;height:14px;border-radius:50%;background:var(--ink);margin:7px auto 6px}
+.age .t.r i{background:var(--red)}.age .t.b i{background:var(--blue)}
+.age .t b{font:900 18px/1 "Zen Kaku Gothic New",sans-serif;display:block}
+.age .seg{position:absolute;top:8px;height:16px;border-radius:4px;font-size:12px;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:15px}
+.mx>div{border-radius:8px;padding:10px;text-align:center}
+.mx .hd{font-weight:700;background:var(--panel)}
+.mx .c{border:2px solid var(--line);font-weight:700}
+.mx .c small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.mx .self{border-color:var(--blue);background:var(--blueS)}
+.mx .dep{border-color:var(--red);background:var(--redS)}
+.share{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:10px 0 8px}
+.share div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.split .mid{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.fact b{display:block;font:900 26px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--red);white-space:nowrap}
+.fact span{font-size:14px}
+.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:10px}
+.rv{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;font-size:15px}
+.rv b{color:var(--red)}
+ul.pts{margin:0;padding-left:1.2em}
+ul.pts li{margin-bottom:6px}
+/* practice */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.qa{display:grid;gap:8px}
+.qa .it{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qa .n{font:900 15px/1 "Zen Kaku Gothic New",sans-serif;color:var(--mute)}
+.qa .ans{display:block;margin-top:4px;color:var(--red);font-weight:700}
+.qa .ans[hidden]{display:none!important}
+.qa .acts{display:flex;gap:6px}
+.qa .acts button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.qa .it.ok{border-color:var(--grn);background:var(--grnS)}
+.qa .it.ng{border-color:var(--red);background:var(--redS)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.q p{font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+.opts input{margin-top:5px;flex:none}
+.opts label.ok{border-color:var(--grn);background:var(--grnS)}
+.opts label.ng{border-color:var(--red);background:var(--redS)}
+.exp{margin-top:8px;font-size:15px;color:var(--mute)}
+.score{font:900 40px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ron{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.ron summary{font-weight:700;cursor:pointer;min-height:32px;color:var(--blue);margin-top:6px}
+.ron .model{margin-top:8px;background:var(--panel);border-radius:8px;padding:10px 12px}
+.ron .kw{font-size:14px;color:var(--mute);margin-top:6px}
+textarea{width:100%;min-height:76px;font:16px/1.6 inherit;font-family:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.cases,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2,.opts{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.qa .it{grid-template-columns:2em minmax(0,1fr)}.qa .acts{grid-column:2}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:2px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;flex:none;text-align:left}.sticky nav{display:none}.mx{font-size:13px}.age .t{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>政経 期末テスト対策ブック</h1>
+      <div class="chips"><span class="chip">範囲：授業プリント 8〜19</span><span class="chip">03 日本の政治機構（行政改革・司法・地方自治）</span><span class="chip">中間テスト形式：記述・記号・論述</span></div>
+    </div>
+    <button class="btn" id="rs" aria-pressed="false">赤シートで隠す</button>
+  </div>
+  <p class="mute" style="margin-top:12px">赤い字が答えになるところ。「赤シートで隠す」を押すと赤字が隠れ、タップすると1つずつ表示されます。小テスト④の範囲（8・15〜17）も含みます。</p>
+  <div class="map">
+    <div class="unit u1">
+      <h3>行政改革</h3>
+      <div class="prints"><a href="#gyosei">8</a></div>
+      <div class="tracks"><div class="trk"><b>音声 4.7分</b><audio controls preload="none" src="audio/a1_gyosei.mp3"></audio></div></div>
+    </div>
+    <div class="unit u2">
+      <h3>司法</h3>
+      <div class="prints"><a href="#s1">9</a><a href="#s2">10</a><a href="#s3">11</a><a href="#s4">12</a><a href="#s5">13</a><a href="#s5">14</a></div>
+      <div class="tracks">
+        <div class="trk"><b>① 司法権の独立・裁判所</b><audio controls preload="none" src="audio/s1_shihouken.mp3"></audio></div>
+        <div class="trk"><b>② 三審制・裁判の種類・法曹三者</b><audio controls preload="none" src="audio/s2_saiban.mp3"></audio></div>
+        <div class="trk"><b>③ 違憲審査権</b><audio controls preload="none" src="audio/s3_iken.mp3"></audio></div>
+        <div class="trk"><b>④ 裁判員・検察審査会</b><audio controls preload="none" src="audio/s4_kokumin.mp3"></audio></div>
+        <div class="trk"><b>⑤ 冤罪・少年法・司法制度改革</b><audio controls preload="none" src="audio/s5_mondai.mp3"></audio></div>
+      </div>
+    </div>
+    <div class="unit u3">
+      <h3>地方自治</h3>
+      <div class="prints"><a href="#chiho">15</a><a href="#chiho">16</a><a href="#chiho">17</a><a href="#zaisei">18</a><a href="#bunken">19</a></div>
+      <div class="tracks">
+        <div class="trk"><b>本旨・ブライス／トクヴィル（15）</b><audio controls preload="none" src="audio/c0a_kihon.mp3"></audio></div>
+        <div class="trk"><b>首長と議会（16）</b><audio controls preload="none" src="audio/c0b_soshiki.mp3"></audio></div>
+        <div class="trk"><b>直接請求・住民投票（17）</b><audio controls preload="none" src="audio/c0c_jumin.mp3"></audio></div>
+        <div class="trk"><b>地方財政・分権一括法（18）</b><audio controls preload="none" src="audio/c1_zaisei.mp3"></audio></div>
+        <div class="trk"><b>三位一体・新しい地方自治（19）</b><audio controls preload="none" src="audio/c2_bunken.mp3"></audio></div>
+      </div>
+    </div>
+  </div>
+  <div class="card tint mt" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center">
+    <div><b>全編を通して聴く（約42分）</b><div class="mute">行政改革 → 司法 → 地方自治の順。移動中の復習に。</div></div>
+    <audio controls preload="none" src="audio/final_full.mp3" style="width:min(100%,420px)"></audio>
+  </div>
+</div></header>
+
+<div class="sticky"><div class="wrap">
+  <nav><a href="#plan">出題形式</a><a href="#gyosei">行政改革</a><a href="#s1">司法</a><a href="#chiho">地方自治</a><a href="#zaisei">地方財政</a><a href="#qa">一問一答</a><a href="#test">選択問題</a><a href="#ron">論述</a></nav>
+  <button class="btn" id="rs2" aria-pressed="false">赤シート</button>
+</div></div>
+
+<!-- PLAN -->
+<section class="band" id="plan"><div class="wrap">
+  <div class="head"><div><span class="num">はじめに</span><h2>中間テストから見える出題形式</h2></div></div>
+  <div class="grid3">
+    <div class="card"><h3>① 用語を漢字で書く（最多）</h3><p>「長沼ナイキ」「統治行為論」「弾劾裁判所」「両院協議会」など、プリントの赤字をそのまま漢字で書く問題が中心。<b>誤字に注意</b>。</p></div>
+    <div class="card"><h3>② 記号・数字</h3><p>あ〜え、①〜④の選択と「40」「30」「7条」「69条」などの数字。<b>条文番号と日数</b>がよく出る。</p></div>
+    <div class="card"><h3>③ 短い論述</h3><p>「衆議院の優越の理由」「7条解散を行うのはどんなときか」など、<b>理由を1〜2行</b>で書く問題。このページの「論述」で練習。</p></div>
+  </div>
+  <h3 class="mt">小テスト③（司法）で間違えた問題の見直し</h3>
+  <p class="mute">マークシートと正解を照らし合わせると 11/20 でした。期末でも出やすいので、正しい形で覚え直しましょう。</p>
+  <div class="review">
+    <div class="rv">問2 憲法が禁止しているもの → <b>③ 特別裁判所の設置</b>（知的財産高裁は高裁の支部なので合憲）</div>
+    <div class="rv">問4 組合せ → <b>② 簡易裁判所－訴額140万円以下の民事事件</b></div>
+    <div class="rv">問7 身分保障 → <b>② 国会の弾劾（弾劾裁判所）で罷免されることがある</b></div>
+    <div class="rv">問8 違憲審査 → <b>③ 下級裁判所も違憲審査権を持つ</b></div>
+    <div class="rv">問10 違憲判決 → <b>② 薬事法距離制限－職業選択の自由</b>（玉串料は政教分離）</div>
+    <div class="rv">問12 検察審査会 → <b>③ 2度目の審査で起訴議決 → 強制起訴</b></div>
+    <div class="rv">問13 議決の要件 → <b>② 起訴相当は11人中8人以上</b></div>
+    <div class="rv">問16 少年法 → <b>② 18歳・19歳は特定少年</b></div>
+    <div class="rv">問20 誤っている組合せ → <b>③ 裁判員制度は刑事裁判のみ</b>（民事は対象外）</div>
+  </div>
+</div></section>
+
+<!-- 行政改革 -->
+<section class="band" id="gyosei"><div class="wrap">
+  <div class="head"><div><span class="num">プリント8</span><h2>行政改革</h2></div><audio controls preload="none" src="audio/a1_gyosei.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card"><h3>年表</h3><ul class="tl">
+      <li><span class="y">1961</span><span>臨時行政調査会（<span class="k">臨調</span>）</span></li>
+      <li><span class="y">1981</span><span>第二次臨調 → <span class="k">日本電信電話公社</span>(NTT)・<span class="k">日本専売公社</span>(JT)・<span class="k">日本国有鉄道</span>(JR) の民営化</span></li>
+      <li><span class="y">2001</span><span><span class="k">省庁再編</span>：1府22省庁 → 1府<span class="k">12</span>省庁。<span class="k">内閣府</span>新設、<span class="k">大蔵</span>省→<span class="k">財務</span>省、金融庁。<span class="k">独立行政法人</span>の制度</span></li>
+      <li><span class="y">2001〜</span><span><span class="k">小泉</span>内閣「<span class="k">聖域</span>なき構造改革」。<span class="k">天下り</span>先の特殊法人を廃止・民営化</span></li>
+      <li><span class="y">2004</span><span>国立大学の<span class="k">独立法人</span>化</span></li>
+      <li><span class="y">2005</span><span><span class="k">道路四公団</span>の民営化（6社）</span></li>
+      <li><span class="y">2007</span><span><span class="k">郵政</span>民営化（03年に日本郵政公社）</span></li>
+    </ul></div>
+    <div class="stack-gap">
+      <div class="card"><h3>独立行政法人と特殊法人</h3>
+        <p>独立行政法人＝中央省庁から<span class="k">現業</span>・サービス部門を切り離す。特殊法人と違い、資金調達に<b>国の保証がなく</b>、法人税などの<b>納税義務</b>がある。</p>
+        <p class="mute">特殊法人＝国が公益目的で法律により設立（NHK・JRA・日本年金機構）</p></div>
+      <div class="card tint"><h3>特殊法人等整理合理化計画</h3>
+        <div class="share"><div style="flex:17;background:#6b7280">統廃合17</div><div style="flex:45;background:var(--red)">民営化45</div><div style="flex:38;background:var(--blue)">独法化38</div></div>
+        <p class="mute">地方分権推進の反対語は <span class="k">中央集権国家</span>。</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 司法1 -->
+<section class="band" id="s1"><div class="wrap">
+  <div class="head"><div><span class="num">プリント9 · 司法①</span><h2>司法権の独立と裁判所のしくみ</h2></div><audio controls preload="none" src="audio/s1_shihouken.mp3"></audio></div>
+  <div class="grid2">
+    <div class="stack-gap">
+      <div class="card">
+        <h3>司法権とは</h3>
+        <p>裁判という形で <span class="k">法</span> に基づいて判断を下し、<span class="k">権利</span> 回復の働きをする国家機能。憲法32条「<span class="k">裁判を受ける</span>権利」。</p>
+        <p><b>76条1項</b>：すべて司法権は <span class="k">最高裁判所</span> 及び法律の定める <span class="k">下級裁判所</span> に属する。</p>
+        <p><b>76条2項</b>：<span class="k">特別裁判所</span> は設置できない。<span class="k">行政</span> 機関は <span class="k">終審</span> として裁判を行えない。</p>
+        <ul class="pts">
+          <li>戦前の <span class="k">皇室</span>裁判所・軍法会議・行政裁判所 → 禁止</li>
+          <li>例外2つ：<b>弾劾裁判所</b>（裁判官）と <b>議員の資格争訟</b></li>
+          <li><span class="k">行政委員会</span>（公正取引委員会など）の決定に不服 → 裁判所に判断を求められる</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <h3>裁判の <span class="k">公開</span></h3>
+        <p>対審と判決は <span class="k">公開</span> 法廷で。1987年 入廷 <span class="k">前</span> の写真撮影が可能に／1989年 傍聴席での <span class="k">メモ</span> が自由化（レペタ訴訟）</p>
+      </div>
+    </div>
+    <div class="stack-gap">
+      <div>
+        <h3>司法権の独立が問われた3つの事件</h3>
+        <div class="cases">
+          <div class="card"><div class="who"><span class="k">大津</span>事件</div><p class="mute" style="margin:4px 0 0">1891年。大審院長 <span class="k">児島惟謙</span> が政府の圧力から司法権の独立を守る</p></div>
+          <div class="card"><div class="who"><span class="k">平賀</span>書簡</div><p class="mute" style="margin:4px 0 0">司法権 <span class="k">内部</span> での裁判官の独立（上司が裁判に口出し）</p></div>
+          <div class="card"><div class="who"><span class="k">浦和</span>事件</div><p class="mute" style="margin:4px 0 0"><span class="k">立法</span> 権からの独立（参議院が判決を「軽すぎる」と批判）</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>裁判所の数（数を幅で表示）</h3>
+        <div class="pyr">
+          <div><span class="lab">最高裁判所</span><span class="bar" style="width:6%">1</span></div>
+          <div><span class="lab">高等裁判所</span><span class="bar" style="width:10%;background:var(--red)"><span class="k" style="color:#fff">8</span></span></div>
+          <div><span class="lab">地方裁判所</span><span class="bar" style="width:22%"><span class="k" style="color:#fff">50</span></span></div>
+          <div><span class="lab">家庭裁判所</span><span class="bar" style="width:22%"><span class="k" style="color:#fff">50</span></span></div>
+          <div><span class="lab">簡易裁判所</span><span class="bar" style="width:100%"><span class="k" style="color:#fff">438</span></span></div>
+        </div>
+        <ul class="pts" style="margin-top:10px">
+          <li>最高裁＝長官＋<b>14</b>人（計15人）</li>
+          <li>高裁8か所：札幌・仙台・東京・名古屋・大阪・広島・高松・福岡。3〜5人の合議制</li>
+          <li>2005年 <span class="k">知的財産</span> 高等裁判所（東京高裁に設置）</li>
+          <li>地裁50（北海道に4）。家裁＝家庭の争いと <b>少年事件</b></li>
+          <li>簡裁＝<span class="k">140万</span>円以下の民事と <span class="k">罰金</span> 以下の刑事</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 司法2 -->
+<section class="band" id="s2"><div class="wrap">
+  <div class="head"><div><span class="num">プリント10 · 司法②</span><h2>三審制・裁判の種類・法曹三者</h2></div><audio controls preload="none" src="audio/s2_saiban.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card tint">
+      <h3>三審制</h3>
+      <div class="flowrow"><span class="box">第一審</span><span class="arrow">→ <span class="k">控訴</span> →</span><span class="box">第二審</span><span class="arrow">→ <span class="k">上告</span> →</span><span class="box">第三審</span></div>
+      <p class="mt" style="margin-top:12px">確定判決のやり直し＝<span class="k">再審</span>（冤罪救済）</p>
+      <h3 style="margin-top:14px">簡易裁判所が第一審のとき</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>控訴審</th><th>上告審</th></tr></thead>
+        <tbody><tr><th>民事</th><td><span class="k">地方</span>裁判所</td><td>高等裁判所</td></tr>
+        <tr><th>刑事</th><td><span class="k">高等</span>裁判所</td><td>最高裁判所</td></tr></tbody>
+      </table></div>
+      <p class="mute" style="margin-top:6px">「民事は地裁、刑事は高裁」。小テスト③問3で出題。</p>
+    </div>
+    <div class="card">
+      <h3>裁判の種類</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>種類</th><th>当事者</th><th>判決</th></tr></thead>
+        <tbody>
+          <tr><td data-l="種類"><b><span class="k">民事</span>裁判</b></td><td data-l="当事者"><span class="k">原告</span> が <span class="k">被告</span> を訴える</td><td data-l="判決"><span class="k">勝訴</span>・<span class="k">敗訴</span>（<b>和解</b>も可）</td></tr>
+          <tr><td data-l="種類"><b><span class="k">刑事</span>裁判</b></td><td data-l="当事者"><span class="k">検察官</span> が <span class="k">被告人</span> を起訴</td><td data-l="判決"><span class="k">有罪</span>・<span class="k">無罪</span></td></tr>
+          <tr><td data-l="種類"><b><span class="k">行政</span>裁判</b></td><td data-l="当事者"><span class="k">国</span> や <span class="k">地方公共団体</span> が当事者</td><td data-l="判決">形式は <span class="k">民事</span> と同じ</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px"><span class="k">少額訴訟</span> 制度（2003年）：<b>60万円</b>以下の金銭の支払い。<span class="k">簡易</span> 裁判所で原則その日のうちに判決。</p>
+    </div>
+  </div>
+  <h3 class="mt">法曹三者</h3>
+  <div class="grid3">
+    <div class="card" style="border-top:6px solid var(--red)"><h3><span class="k">裁判官</span></h3>
+      <ul class="pts">
+        <li>「その <span class="k">良心</span> に従ひ独立して…この <span class="k">憲法</span> 及び <span class="k">法律</span> にのみ拘束される」（76条3項）</li>
+        <li>罷免は ①心身の故障 ②公の <b>弾劾</b>（78条）</li>
+        <li>下級裁判所の任期 <span class="k">10</span> 年・再任可</li>
+        <li>最高裁裁判官は <span class="k">国民審査</span></li>
+        <li><span class="k">報酬減額</span> の禁止（79・80条）</li>
+        <li>定年：最高裁・簡裁 <span class="k">70</span> 歳、他 <span class="k">65</span> 歳</li>
+      </ul></div>
+    <div class="card" style="border-top:6px solid var(--blue)"><h3><span class="k">弁護士</span></h3>
+      <ul class="pts"><li>基本的人権の擁護と社会正義の実現</li><li>弁護人依頼権（37条3項）</li><li><span class="k">国選弁護人</span> 制度：自分で弁護士をつけられない被告人のため裁判所が選ぶ</li></ul></div>
+    <div class="card" style="border-top:6px solid var(--ink)"><h3><span class="k">検察官</span></h3>
+      <ul class="pts"><li>刑事事件で <b>訴追</b>（起訴）を行う</li><li>指揮権は <b>法務大臣</b></li><li>起訴の権限を独占＝<span class="k">起訴独占</span> 主義</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 司法3 -->
+<section class="band" id="s3"><div class="wrap">
+  <div class="head"><div><span class="num">プリント11 · 司法③</span><h2>違憲審査権</h2></div><audio controls preload="none" src="audio/s3_iken.mp3"></audio></div>
+  <div class="grid2">
+    <div class="stack-gap">
+      <div class="card">
+        <p><b>81条</b>：最高裁判所は、一切の法律・命令・規則又は処分が憲法に適合するかしないかを決定する権限を有する <span class="k">終審裁判所</span> である。</p>
+        <p>最高裁＝「<span class="k">憲法の番人</span>」。ただし違憲審査権は <span class="k">下級裁判所</span> にもある。</p>
+      </div>
+      <div class="split">
+        <div class="card" style="border-color:var(--blue)"><h3><span class="k">付随</span>的違憲審査制</h3><p class="mute" style="margin:0">＝司法審査制。<b>具体的な事件</b>の解決の過程で審査。<span class="k">アメリカ</span>・<span class="k">日本</span></p></div>
+        <div class="mid">↔</div>
+        <div class="card" style="border-color:var(--red)"><h3><span class="k">抽象</span>的違憲審査制</h3><p class="mute" style="margin:0">＝憲法裁判所制。事件と離れて法令を審査。<span class="k">ドイツ</span>・フランス</p></div>
+      </div>
+      <div class="card tint">
+        <h3>日本の最高裁の特徴＝司法消極主義</h3>
+        <p><span class="k">砂川</span> 事件（日米安保条約）、<span class="k">苫米地</span> 事件（7条による衆議院解散）では <span class="k">統治行為論</span> で憲法判断を回避。</p>
+        <p class="mute" style="margin:0">統治行為論＝高度に政治的な問題は、選挙の洗礼を受けない裁判所ではなく国会・内閣が判断すべき。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>最高裁の違憲判決（判決 → 侵された権利）</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>年</th><th>判決</th><th>ポイント</th></tr></thead>
+        <tbody>
+          <tr><td data-l="年">1973</td><td data-l="判決"><b>尊属殺人重罰規定</b> ★</td><td data-l="ポイント">法の下の平等</td></tr>
+          <tr><td data-l="年">1975</td><td data-l="判決"><b>薬事法距離制限</b></td><td data-l="ポイント">職業選択の自由</td></tr>
+          <tr><td data-l="年">1976・85</td><td data-l="判決">衆議院議員定数</td><td data-l="ポイント">一票の格差（11・13年は「違憲状態」）</td></tr>
+          <tr><td data-l="年">1987</td><td data-l="判決">森林法共有林分割制限</td><td data-l="ポイント">財産権</td></tr>
+          <tr><td data-l="年">1997</td><td data-l="判決"><b>愛媛玉串料訴訟</b></td><td data-l="ポイント">政教分離</td></tr>
+          <tr><td data-l="年">2002</td><td data-l="判決">郵便法免責規定</td><td data-l="ポイント">国家賠償請求権</td></tr>
+          <tr><td data-l="年">2005</td><td data-l="判決">在外日本人選挙権制限</td><td data-l="ポイント">選挙権</td></tr>
+          <tr><td data-l="年">2008</td><td data-l="判決">国籍法</td><td data-l="ポイント">法の下の平等</td></tr>
+          <tr><td data-l="年">2010</td><td data-l="判決">砂川市空知太神社</td><td data-l="ポイント">政教分離</td></tr>
+          <tr><td data-l="年">2013</td><td data-l="判決">民法（非嫡出子の相続分）</td><td data-l="ポイント">法の下の平等</td></tr>
+          <tr><td data-l="年">2015</td><td data-l="判決">民法（女性の再婚禁止期間6か月）</td><td data-l="ポイント">両性の平等</td></tr>
+          <tr><td data-l="年">2022</td><td data-l="判決">国民審査法（在外日本人）</td><td data-l="ポイント">国民審査権</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mute" style="margin-top:8px">プリントのメモ：旧優生保護法・旧警備業法の欠格条項（被保佐人を警備員の欠格理由とする規定）なども違憲判決。違憲判決は <span class="k">16</span> 件程度と少ない。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 司法4 -->
+<section class="band" id="s4"><div class="wrap">
+  <div class="head"><div><span class="num">プリント12 · 司法④</span><h2>裁判員制度と検察審査会</h2></div><audio controls preload="none" src="audio/s4_kokumin.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="k">裁判員</span> 制度（<span class="k">2009</span>年5月21日〜）</h3>
+      <ul class="pts">
+        <li>構成：裁判官 <span class="k">3</span> 人＋裁判員 <span class="k">6</span> 人（1人＋4人の場合も）</li>
+        <li>対象：殺人など <b>重大な刑事事件の第一審</b>（民事は対象外）</li>
+        <li>選任：<span class="k">選挙権</span> のある人からくじ。令和5年から <span class="k">18</span> 歳以上</li>
+        <li>審理：裁判官と合同で <span class="k">事実認定</span>（有罪・無罪）と <span class="k">量刑判断</span></li>
+        <li>評決：過半数（5人以上）で、その中に裁判官・裁判員が <b>各1人以上</b></li>
+        <li>守秘義務あり（違反は懲役・罰金）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>各国の裁判制度の比較</h3>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>日本・裁判員制</th><th><span class="k">参審</span>制（独・仏）</th><th><span class="k">陪審</span>制（英・米）</th></tr></thead>
+        <tbody>
+          <tr><th>人数</th><td>6（4）人</td><td>2人</td><td>12人</td></tr>
+          <tr><th>選び方</th><td>無作為抽出</td><td>政党等の推薦</td><td>無作為抽出</td></tr>
+          <tr><th>任期</th><td>1事件</td><td>4年（再任可）</td><td>1事件</td></tr>
+          <tr><th>事実認定</th><td>裁判官と合議</td><td>裁判官と合議</td><td><b>裁判官から独立</b></td></tr>
+          <tr><th>量刑</th><td>裁判官と合議</td><td>裁判官と合議</td><td><b>しない</b>（裁判官が判断）</td></tr>
+          <tr><th>評決</th><td>条件付多数</td><td>3分の2以上</td><td>全員一致</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mute" style="margin-top:6px">陪審制は日本でも戦前に一時期実施。裁判員制度は参審制に近い。</p>
+    </div>
+  </div>
+  <div class="card tint mt">
+    <h3><span class="k">検察審査会</span>（<span class="k">1948</span>年〜）：検察官の <span class="k">不起訴</span> を市民がチェック</h3>
+    <p>検察官が独占する <span class="k">起訴</span> の権限（公訴権）に民意を反映させる。地方裁判所ごとに置かれ、くじで選ばれた有権者 <span class="k">11</span> 人で構成。<span class="k">犯罪被害者</span> 等の申し立てで審査。</p>
+    <div class="flowrow" style="margin-top:8px">
+      <span class="box">検察官が不起訴</span><span class="arrow">→</span>
+      <span class="box b">1回目：<span class="k">起訴相当</span>（<b>8人以上</b>）</span><span class="arrow">→</span>
+      <span class="box">検察が再捜査（3か月以内）でも不起訴</span><span class="arrow">→</span>
+      <span class="box b">2回目：<span class="k">起訴議決</span>（<b>8人以上</b>）</span><span class="arrow">→</span>
+      <span class="box r">裁判所が指定した <span class="k">弁護士</span> が必ず起訴＝<span class="k">強制起訴</span></span>
+    </div>
+    <p class="mute" style="margin-top:10px">議決は「起訴相当」「不起訴不当」「不起訴相当」の3種類。強制起訴は2009年5月21日から。例：明石花火大会歩道橋事故・JR福知山線脱線事故（無罪）・福島第一原発事故。</p>
+  </div>
+</div></section>
+
+<!-- 司法5 -->
+<section class="band" id="s5"><div class="wrap">
+  <div class="head"><div><span class="num">プリント13・14 · 司法⑤</span><h2>冤罪・少年法・司法制度改革</h2></div><audio controls preload="none" src="audio/s5_mondai.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="k">冤罪</span>（再審で無罪になった事件）</h3>
+      <ul class="tl">
+        <li><span class="y">1983</span><span><span class="k">免田</span>事件：1948年発生。死刑確定後、再審で初の無罪</span></li>
+        <li><span class="y">1984</span><span>財田川事件・松山事件</span></li>
+        <li><span class="y">1985</span><span>徳島ラジオ商事件（本人死後）</span></li>
+        <li><span class="y">1989</span><span>島田事件</span></li>
+        <li><span class="y">2010</span><span>足利事件（DNA再鑑定）</span></li>
+        <li><span class="y">2011</span><span>布川事件</span></li>
+        <li><span class="y">2024</span><span>袴田事件（9月26日 無罪判決）</span></li>
+      </ul>
+      <p style="margin-top:10px"><span class="k">犯罪被害者保護</span> 法（<b>2000</b>年）：意見陳述、傍聴への配慮、被害者参加制度など。</p>
+    </div>
+    <div class="card">
+      <h3>少年法：年齢の線で覚える</h3>
+      <div class="age" aria-label="少年法の年齢">
+        <div class="ln"></div>
+        <div class="seg" style="left:25%;width:75%;background:var(--blue)">刑事罰の対象（2000年〜）</div>
+        <div class="t b" style="left:0%"><i></i><b class="k">12</b>少年院送致<br>(2007〜)</div>
+        <div class="t r" style="left:25%"><i></i><b class="k">14</b>刑法の<br>刑事責任</div>
+        <div class="t" style="left:50%"><i></i><b>16</b>旧・刑事<br>処分の下限</div>
+        <div class="t r" style="left:75%"><i></i><b class="k">18</b>特定少年<br>(2021〜)</div>
+        <div class="t" style="left:100%"><i></i><b>20</b>成人</div>
+      </div>
+      <ul class="pts" style="margin-top:30px">
+        <li>2000年〜 <span class="k">厳罰</span> 化。刑事罰の適用年齢 16歳 → <span class="k">14</span> 歳に引き <span class="k">下</span> げ</li>
+        <li>2007年 少年院送致の下限 14歳 → おおむね <span class="k">12</span> 歳</li>
+        <li>2021年 18・19歳＝「<span class="k">特定少年</span>」。原則 <span class="k">家庭</span> 裁判所。刑事処分相当なら検察官へ送る＝<b>逆送</b></li>
+        <li>特定少年が起訴されると <span class="k">推知報道</span>（実名報道）の規制が解除</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card tint mt">
+    <h3>司法制度改革（順番が出る）</h3>
+    <div class="flowrow">
+      <span class="box"><b>2002</b> 司法制度改革推進計画</span><span class="arrow">→</span>
+      <span class="box"><b>2004</b> <span class="k">法科大学院</span>（ロースクール）</span><span class="arrow">→</span>
+      <span class="box"><b>2005</b> 知的財産高裁</span><span class="arrow">→</span>
+      <span class="box"><b>2006</b> 新司法試験</span><span class="arrow">→</span>
+      <span class="box r"><b>2009</b> 裁判員制度</span>
+    </div>
+    <ul class="pts" style="margin-top:10px">
+      <li>裁判の <span class="k">スピードアップ</span>：裁判迅速化法（第一審を2年以内に）</li>
+      <li><span class="k">法曹</span> 人口の拡大：司法試験合格者 1500人 → 3000人をめざす</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 地方自治 15-17 -->
+<section class="band" id="chiho"><div class="wrap">
+  <div class="head"><div><span class="num">プリント15〜17</span><h2>地方自治の基本・組織・住民参加（小テスト④の範囲）</h2></div></div>
+  <div class="grid3">
+    <div class="card">
+      <h3>人物と本旨</h3>
+      <ul class="pts">
+        <li><span class="k">ブライス</span>（英）『近代民主政治』「地方自治は <span class="k">民主主義の学校</span>」</li>
+        <li><span class="k">トクヴィル</span>（仏）『アメリカの民主政治』「…<b>小学校</b>の学問に対するそれと同じ」</li>
+        <li>92条「<span class="k">地方自治の本旨</span>」＝<span class="k">団体</span>自治（国から独立）＋<span class="k">住民</span>自治（住民の意思）</li>
+        <li><span class="k">シビル・ミニマム</span>：生活に必要な公的サービスの水準</li>
+        <li>明治憲法には地方自治の規定なし。知事は内務省官僚</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>首長と議会</h3>
+      <ul class="pts">
+        <li><span class="k">二元代表</span>制：首長も議員も住民が直接選ぶ</li>
+        <li>任期4年。被選挙権：議員・市町村長 <span class="k">25</span>、知事 <span class="k">30</span></li>
+        <li>不信任決議：<span class="k">3分の2</span> 以上出席・<span class="k">4分の3</span> 以上賛成</li>
+        <li>不信任後 <b>10日以内</b>に解散か辞職。何もしなければ失職</li>
+        <li>拒否権の後、条例・予算は <span class="k">3分の2</span> で再可決</li>
+        <li>政令指定都市：法定50万人、実際100万人</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>直接請求・住民投票</h3>
+      <ul class="pts">
+        <li>条例の制定・改廃（<span class="k">イニシアティブ</span>）：<span class="k">50分の1</span>・首長</li>
+        <li>事務監査：<span class="k">50分の1</span>・監査委員</li>
+        <li>議会の解散・議員／首長の解職（<span class="k">リコール</span>）：<span class="k">3分の1</span>・<span class="k">選挙管理委員会</span> → 住民投票</li>
+        <li>副知事などの解職：3分の1・首長 → 議会</li>
+        <li>住民投票条例の結果に <span class="k">法的拘束力</span> はない</li>
+        <li>1996年 新潟県 <span class="k">巻町</span>（原発）が条例による初の住民投票</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mute mt">詳しい図解は小テスト④の対策ページにあります。音声はページ上部「地方自治」の3本。</p>
+</div></section>
+
+<!-- 地方財政 18 -->
+<section class="band" id="zaisei"><div class="wrap">
+  <div class="head"><div><span class="num">プリント18</span><h2>地方財政と地方分権一括法</h2></div><audio controls preload="none" src="audio/c1_zaisei.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>財源の2つの分け方（4マスで覚える）</h3>
+      <div class="mx">
+        <div class="hd"></div><div class="hd">一般財源<br><small style="font-weight:400">使い道は自由</small></div><div class="hd">特定財源<br><small style="font-weight:400">使い道が決まっている</small></div>
+        <div class="hd">自主<br>財源</div><div class="c self"><span class="k">地方税</span><small>住民税・固定資産税など</small></div><div class="c" style="opacity:.5">（使用料など）</div>
+        <div class="hd">依存<br>財源</div><div class="c dep"><span class="k">地方交付税</span><small>格差是正。東京都は不交付</small></div><div class="c dep"><span class="k">国庫支出金</span>・<span class="k">地方債</span><small>補助金／借金（2006年〜協議制）</small></div>
+      </div>
+      <h3 style="margin-top:16px">地方の歳入の内訳（総額約86兆円）</h3>
+      <div class="share">
+        <div style="flex:45.1;background:var(--blue)">地方税 45.1%</div>
+        <div style="flex:21.9;background:var(--red)">交付税など 21.9</div>
+        <div style="flex:15.6;background:#c2410c">国庫 15.6</div>
+        <div style="flex:10.6;background:#6b7280">債 10.6</div>
+        <div style="flex:6.8;background:#9ca3af">6.8</div>
+      </div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>地方税（自主）</span><span><i style="background:var(--red)"></i>地方交付税など</span><span><i style="background:#c2410c"></i>国庫支出金</span><span><i style="background:#6b7280"></i>地方債</span><span><i style="background:#9ca3af"></i>使用料・手数料など</span></div>
+    </div>
+    <div class="stack-gap">
+      <div class="card tint">
+        <h3>問題点：「<span class="k">三割自治</span>」</h3>
+        <p>地方は国全体の支出の約 <b>7割</b> を担うのに、自主財源は約 <b>4割</b>。<span class="k">国</span> に財源を依存するため、国の統制を受けやすい。</p>
+      </div>
+      <div class="card">
+        <h3>地方分権の流れ</h3>
+        <ul class="tl">
+          <li><span class="y">1995</span><span><span class="k">地方分権推進法</span>（5年の時限立法）</span></li>
+          <li><span class="y">1999</span><span><span class="k">地方分権一括法</span>（475本の法律を改正）→ <span class="k">機関委任事務</span> を廃止</span></li>
+        </ul>
+        <div class="flowrow" style="margin-top:10px">
+          <span class="box">機関委任事務<br><small class="mute">国の下部組織として代行</small></span><span class="arrow">→</span>
+          <div style="display:grid;gap:6px"><span class="box b"><span class="k">自治</span> 事務（約55%）</span><span class="box r"><span class="k">法定受託</span> 事務</span></div>
+        </div>
+        <p style="margin-top:8px">国と地方の関係が <b>上下</b> から <b>対等</b> へ。</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll mt"><table class="stack">
+    <thead><tr><th>事務</th><th>内容</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td data-l="事務"><b><span class="k">自治</span>事務</b></td><td data-l="内容">法定受託事務以外。法律の範囲内で各自治体が判断</td><td data-l="例">都市計画、学級編成基準、就学校指定、病院・薬局の開設許可</td></tr>
+      <tr><td data-l="事務"><b><span class="k">法定受託</span>事務</b></td><td data-l="内容">本来は国の役割だが、法律・政令で地方が処理</td><td data-l="例">国政選挙、パスポート交付、生活保護の決定、戸籍事務</td></tr>
+      <tr><td data-l="事務"><b>国の直接執行事務</b></td><td data-l="内容">国が自ら行う</td><td data-l="例">駐留軍用地特別措置法の代理署名</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 分権 19 -->
+<section class="band" id="bunken"><div class="wrap">
+  <div class="head"><div><span class="num">プリント19</span><h2>三位一体の改革と新しい地方自治</h2></div><audio controls preload="none" src="audio/c2_bunken.mp3"></audio></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="k">三位一体</span> の改革（<span class="k">小泉</span> 内閣）</h3>
+      <p class="mute">背景：<span class="k">東京</span> 一極集中、地方の <span class="k">過疎</span> 化、「<span class="k">限界集落</span>」の増加</p>
+      <div class="grid3" style="gap:8px">
+        <div class="box b">① <span class="k">国庫支出金</span>（補助金）の削減</div>
+        <div class="box b">② <span class="k">税源</span> を国から地方へ移譲</div>
+        <div class="box b">③ <span class="k">地方交付税</span> の見直し</div>
+      </div>
+      <div class="grid2" style="gap:10px;margin-top:12px">
+        <div><b>正の面</b><ul class="pts"><li>確固とした <span class="k">自主</span> 財源で住民自治・団体自治が実現</li><li>地方への <span class="k">国の関与</span> の余地がなくなる</li></ul></div>
+        <div><b>負の面</b><ul class="pts"><li><span class="k">地域間格差</span> が生まれる？</li><li>補助金カットで福祉・医療水準が下がる？</li></ul></div>
+      </div>
+    </div>
+    <div class="stack-gap">
+      <div class="card">
+        <h3>市町村合併（<span class="k">平成</span> の大合併）</h3>
+        <div class="pyr">
+          <div><span class="lab">1999年</span><span class="bar" style="width:100%">約3200</span></div>
+          <div><span class="lab">2006年</span><span class="bar" style="width:57%">約1820</span></div>
+          <div><span class="lab">2022年</span><span class="bar" style="width:54%;background:var(--red)">1718</span></div>
+        </div>
+        <p class="mute" style="margin-top:8px">市町村合併特例法（「地方にできることは地方に」）。大宮・浦和・与野 → <span class="k">さいたま</span> 市。</p>
+      </div>
+      <div class="card tint">
+        <h3>新しい地方自治</h3>
+        <ul class="pts">
+          <li><span class="k">道州</span> 制：都道府県を廃止し、広域の道・州をつくる案</li>
+          <li><span class="k">ふるさと納税</span> 制度：寄付額の一部が <span class="k">所得</span> 税・<span class="k">住民</span> 税から控除</li>
+          <li><span class="k">地域再生</span> 法：自治体みずから地域経済を活性化</li>
+          <li><span class="k">自治基本条例</span>＝自治体の <span class="k">憲法</span>。北海道ニセコ町（2001）が先がけ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 一問一答 -->
+<section class="band" id="qa" style="background:var(--panel)"><div class="wrap">
+  <div class="head"><div><span class="num">記述対策</span><h2>一問一答（漢字で書けるか）</h2></div><span class="mute">紙に書いてから「答え」を押し、○か×で記録</span></div>
+  <div class="tools" id="qaTools"></div>
+  <div class="tools"><button class="btn sm blue" type="button" id="qaShuffle">シャッフル</button><button class="btn sm blue" type="button" id="qaWrong">×だけ表示</button><button class="btn sm blue" type="button" id="qaReset">記録をリセット</button><span id="qaStat" class="mute"></span></div>
+  <div class="qa" id="qaList"></div>
+</div></section>
+
+<!-- 選択問題 -->
+<section class="band" id="test"><div class="wrap">
+  <div class="head"><div><span class="num">記号対策</span><h2>選択問題 25問</h2></div><span class="mute">「正しいもの」「誤っているもの」に注意</span></div>
+  <form id="quiz"></form>
+  <div class="bar"><button class="btn" type="submit" form="quiz">採点する</button><button class="btn blue" type="button" id="reset">もう一度</button><span id="out" class="mute">全問選んでから採点しよう</span></div>
+</div></section>
+
+<!-- 論述 -->
+<section class="band" id="ron"><div class="wrap">
+  <div class="head"><div><span class="num">論述対策</span><h2>1〜2行で説明する練習</h2></div><span class="mute">書いてから開いて、キーワードが入っているか確認</span></div>
+  <div id="ronList"></div>
+</div></section>
+
+<script>
+{
+const QA=[
+["司","憲法32条が保障する、国民が裁判所で裁判を受けることができる権利","裁判を受ける権利"],
+["司","憲法76条2項で設置が禁止されている、戦前の皇室裁判所や軍法会議のような裁判所","特別裁判所"],
+["司","行政機関は何として裁判を行うことができないか（76条2項）","終審"],
+["司","大津事件で司法権の独立を守った大審院長","児島惟謙"],
+["司","司法権内部での裁判官の独立が問題になった事件","平賀書簡問題"],
+["司","参議院が判決を批判し、立法権からの司法権の独立が問題になった事件","浦和事件"],
+["司","1989年、傍聴席で自由化されたこと","メモ"],
+["司","高等裁判所の数","8か所"],
+["司","地方裁判所・家庭裁判所の数","50か所"],
+["司","簡易裁判所の数","438か所"],
+["司","2005年に東京高裁に設置された裁判所","知的財産高等裁判所"],
+["司","第一審の判決に不服で第二審に訴えること","控訴"],
+["司","第二審の判決に不服で第三審に訴えること","上告"],
+["司","確定した判決について裁判をやり直すこと","再審"],
+["司","民事裁判で訴えを起こす側／訴えられる側","原告／被告"],
+["司","刑事裁判で起訴を行う者／起訴された者","検察官／被告人"],
+["司","国や地方公共団体が当事者となる裁判","行政裁判"],
+["司","60万円以下の金銭の支払いを簡易裁判所で原則1日で審理する制度","少額訴訟制度"],
+["司","憲法76条3項：裁判官は「その（ ）に従ひ独立して…この（ ）及び（ ）にのみ拘束される」","良心・憲法・法律"],
+["司","下級裁判所の裁判官の任期","10年（再任可）"],
+["司","最高裁判所の裁判官に対して国民が行う審査","国民審査"],
+["司","最高裁・簡裁の裁判官の定年／その他の裁判官の定年","70歳／65歳"],
+["司","自分で弁護士を頼めない被告人のために裁判所が弁護人を選ぶ制度","国選弁護人制度"],
+["司","憲法81条で最高裁判所はどのような裁判所とされているか","終審裁判所"],
+["司","具体的な事件の解決の過程で違憲審査を行う方式（アメリカ・日本）","付随的違憲審査制"],
+["司","憲法裁判所が具体的事件を離れて法令を審査する方式（ドイツなど）","抽象的違憲審査制"],
+["司","高度に政治的な問題について裁判所が憲法判断を避ける考え方","統治行為論"],
+["司","日米安保条約について統治行為論が用いられた事件","砂川事件"],
+["司","衆議院の7条解散について統治行為論が用いられた事件","苫米地事件"],
+["司","1973年、法の下の平等に反するとされた違憲判決","尊属殺人重罰規定違憲判決"],
+["司","1975年、職業選択の自由に反するとされた違憲判決","薬事法距離制限違憲判決"],
+["司","1997年、政教分離に反するとされた訴訟","愛媛玉串料訴訟"],
+["司","裁判員制度が始まった年","2009年"],
+["司","裁判員裁判の裁判官と裁判員の人数","裁判官3人・裁判員6人"],
+["司","英米で発達した、市民だけで事実認定を行う制度","陪審制"],
+["司","独仏で発達した、市民が裁判官と共に事実認定と量刑を行う制度","参審制"],
+["司","検察官の不起訴処分の妥当性を有権者11人が審査する機関","検察審査会"],
+["司","検察官が起訴の権限を独占していること","起訴独占主義"],
+["司","検察審査会の2度目の起訴議決で、指定弁護士が必ず起訴すること","強制起訴"],
+["司","無実の人が有罪とされること","冤罪"],
+["司","1983年、死刑確定者として初めて再審無罪となった事件","免田事件"],
+["司","2024年9月に再審無罪判決が出た事件","袴田事件"],
+["司","2000年に制定された、犯罪被害者の権利を保護する法律","犯罪被害者保護法"],
+["司","2021年の少年法改正で18歳・19歳の者の呼び名","特定少年"],
+["司","家庭裁判所が刑事処分相当と判断して事件を検察官に送ること","逆送"],
+["司","2004年に設置された法曹養成のための大学院","法科大学院（ロースクール）"],
+["行","1981年からの第二次臨時行政調査会で民営化された三公社","日本電信電話公社・日本専売公社・日本国有鉄道"],
+["行","2001年の省庁再編で新設された、各省より格上の機関","内閣府"],
+["行","2001年に大蔵省が変えた名前","財務省"],
+["行","現業・サービス部門を中央省庁から切り離した法人","独立行政法人"],
+["行","小泉内閣のスローガン「（ ）なき構造改革」","聖域"],
+["行","官僚が関係の深い団体・企業に再就職すること","天下り"],
+["行","2005年に民営化された4つの公団","道路四公団"],
+["地","「地方自治は民主主義の学校である」と述べたイギリスの人物","ブライス"],
+["地","『アメリカの民主政治』を著したフランスの人物","トクヴィル"],
+["地","憲法92条で地方公共団体の組織・運営の基準とされるもの","地方自治の本旨"],
+["地","地方公共団体が国から独立して自らの意思を決定すること","団体自治"],
+["地","地域の政治が住民の意思と責任で行われること","住民自治"],
+["地","住民が健康で文化的な生活をおくるために必要な公的サービスの水準","シビル・ミニマム"],
+["地","住民が首長と議員の両方を直接選ぶ制度","二元代表制"],
+["地","条例の制定・改廃の請求（カタカナ）","イニシアティブ"],
+["地","議会の解散や首長・議員の解職の請求（カタカナ）","リコール"],
+["地","リコールの請求先","選挙管理委員会"],
+["地","住民投票（カタカナ）","レファレンダム"],
+["地","行政への苦情を調査し是正を求める制度（川崎市が日本初）","オンブズマン制度"],
+["財","地方公共団体が自ら徴収する自主財源の中心","地方税"],
+["財","自治体間の税収の格差を是正するため国から交付される、使い道自由の財源","地方交付税"],
+["財","国が使い道を指定して地方に交付する補助金","国庫支出金"],
+["財","地方公共団体の借金","地方債"],
+["財","自主財源が少なく国に依存している地方財政の状態","三割自治"],
+["財","1999年に成立し、475本の法律を改正した法律","地方分権一括法"],
+["財","地方分権一括法で廃止された、国が自治体を下部組織として代行させる事務","機関委任事務"],
+["財","パスポート交付や国政選挙など、本来国が果たすべき役割を地方が処理する事務","法定受託事務"],
+["財","都市計画や病院の開設許可など、自治体が自らの判断で行う事務","自治事務"],
+["財","補助金削減・税源移譲・地方交付税の見直しを同時に行った改革","三位一体の改革"],
+["財","住民が減って崩壊寸前の集落","限界集落"],
+["財","1999年〜の市町村合併の流れ","平成の大合併"],
+["財","都道府県を廃止して広域の道・州をつくる案","道州制"],
+["財","好きな自治体に寄付すると所得税・住民税から控除される制度","ふるさと納税制度"],
+["財","自治体の憲法といわれる条例（ニセコ町が先がけ）","自治基本条例"]
+];
+const UN={"全部":null,"行政改革":"行","司法":"司","地方自治":"地","地方財政・分権":"財"};
+let unit=null,onlyWrong=false,order=QA.map((_,i)=>i),rec={};
+try{rec=JSON.parse(localStorage.getItem('qaRec')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('qaRec',JSON.stringify(rec))}catch(e){}};
+const tools=document.getElementById('qaTools'),list=document.getElementById('qaList'),stat=document.getElementById('qaStat');
+tools.innerHTML=Object.keys(UN).map((k,i)=>`<button class="btn sm blue${i?'':' on'}" type="button" data-u="${k}">${k}</button>`).join('');
+tools.onclick=e=>{const b=e.target.closest('button');if(!b)return;unit=UN[b.dataset.u];tools.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+function draw(){
+ const ids=order.filter(i=>(!unit||QA[i][0]===unit)&&(!onlyWrong||rec[i]==='ng'));
+ list.innerHTML=ids.map((i,n)=>`<div class="it ${rec[i]||''}" data-i="${i}"><span class="n">${n+1}</span><div><div>${QA[i][1]}</div><span class="ans" hidden>${QA[i][2]}</span></div><div class="acts"><button type="button" data-a="show">答え</button><button type="button" data-a="ok" aria-label="正解">○</button><button type="button" data-a="ng" aria-label="不正解">×</button></div></div>`).join('')||'<p class="mute">該当する問題はありません。</p>';
+ const all=Object.keys(rec),ok=all.filter(k=>rec[k]==='ok').length;
+ stat.textContent=`${ids.length}問表示 ／ 記録：○${ok}・×${all.length-ok}`;
+}
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=b.closest('.it'),i=it.dataset.i;
+ if(b.dataset.a==='show'){const a=it.querySelector('.ans');a.hidden=!a.hidden;return}
+ rec[i]=b.dataset.a;save();it.classList.remove('ok','ng');it.classList.add(b.dataset.a);it.querySelector('.ans').hidden=false;
+ const all=Object.keys(rec),ok=all.filter(k=>rec[k]==='ok').length;stat.textContent=stat.textContent.replace(/記録：.*/,`記録：○${ok}・×${all.length-ok}`)};
+document.getElementById('qaShuffle').onclick=()=>{order=order.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);draw()};
+const wb=document.getElementById('qaWrong');wb.onclick=()=>{onlyWrong=!onlyWrong;wb.classList.toggle('on',onlyWrong);draw()};
+document.getElementById('qaReset').onclick=()=>{rec={};save();draw()};
+draw();
+
+const Q=[
+["司法権の独立について正しいものはどれか。",["裁判官は内閣の指揮監督を受ける","裁判官は良心に従い、憲法と法律にのみ拘束される","裁判官は国会の不信任決議で罷免される","最高裁判所は内閣の指示で判決を変更できる"],1,"76条3項。罷免は心身の故障と弾劾のみ。"],
+["憲法76条2項が禁止しているものはどれか。",["家庭裁判所の設置","知的財産高等裁判所の設置","特別裁判所の設置","簡易裁判所の設置"],2,"知財高裁は東京高裁の特別の支部なので特別裁判所ではない。"],
+["事件と内容の組合せとして正しいものはどれか。",["大津事件－立法権からの独立","平賀書簡問題－司法権内部での裁判官の独立","浦和事件－政府の圧力からの独立","大津事件－国会の国政調査権"],1,"大津＝政府（行政）から、浦和＝立法権から。"],
+["裁判所の数として正しい組合せはどれか。",["高等裁判所－50か所","地方裁判所－8か所","簡易裁判所－438か所","家庭裁判所－438か所"],2,"高裁8、地裁・家裁50、簡裁438。"],
+["簡易裁判所が第一審となった事件の控訴審について正しいものはどれか。",["民事・刑事ともに地方裁判所","民事・刑事ともに高等裁判所","民事は地方裁判所、刑事は高等裁判所","民事は高等裁判所、刑事は地方裁判所"],2,"民事は地裁、刑事は高裁。"],
+["裁判の種類について正しいものはどれか。",["民事裁判では検察官が被告人を起訴する","刑事裁判の判決は勝訴か敗訴である","行政裁判は国や地方公共団体が当事者となり、形式は民事裁判と同じ","民事裁判では和解は認められない"],2,"民事＝原告・被告・和解あり。刑事＝検察官・被告人・有罪無罪。"],
+["裁判官の身分保障について正しいものはどれか。",["下級裁判所の裁判官の任期は6年である","裁判官の報酬は減額されることがある","最高裁判所の裁判官は国民審査を受ける","すべての裁判官の定年は65歳である"],2,"任期10年。報酬減額禁止。定年は最高裁・簡裁70歳。"],
+["違憲審査制について正しいものはどれか。",["最高裁判所だけが違憲審査権を持つ","日本は抽象的違憲審査制をとる","下級裁判所も違憲審査権を持つ","違憲とされた法律は自動的に廃止される"],2,"日本は付随的違憲審査制。下級裁判所にもある。"],
+["統治行為論によって最高裁が憲法判断を回避した事件の組合せとして正しいものはどれか。",["砂川事件－日米安保条約","苫米地事件－自衛隊","砂川事件－衆議院の解散","長沼ナイキ事件－衆議院の解散"],0,"苫米地事件は7条による衆議院解散。"],
+["違憲判決と内容の組合せとして正しいものはどれか。",["尊属殺人重罰規定－表現の自由","薬事法距離制限－職業選択の自由","愛媛玉串料訴訟－法の下の平等","国籍法－政教分離"],1,"尊属殺・国籍法＝法の下の平等、玉串料＝政教分離。"],
+["裁判員制度について正しいものはどれか。",["民事裁判も対象となる","原則として裁判官3人と裁判員6人で審理する","裁判員は有罪・無罪の判断だけを行う","裁判員は検察官によって選ばれる"],1,"重大な刑事事件の第一審。事実認定と量刑。くじで選ぶ。"],
+["陪審制と参審制について正しいものはどれか。",["陪審制はドイツやフランスで発達した","参審制では市民は量刑判断に参加しない","陪審制では陪審員が裁判官から独立して事実認定を行う","日本の裁判員制度は陪審制そのものである"],2,"陪審＝英米・事実認定のみ。参審＝独仏・事実認定と量刑。"],
+["検察審査会について正しいものはどれか。",["裁判官11人で構成される","検察官の不起訴処分の妥当性を審査する","裁判所の判決を取り消すことができる","1回目の起訴相当の議決で強制起訴となる"],1,"有権者11人。2回目の起訴議決（8人以上）で強制起訴。"],
+["検察審査会の起訴議決に必要な賛成はどれか。",["11人中6人以上","11人中8人以上","11人中10人以上","11人全員"],1,"起訴相当も起訴議決も8人以上。"],
+["少年法について正しいものはどれか。",["2021年改正で18歳・19歳は特定少年とされた","少年院送致の下限は16歳である","刑法では16歳以上に刑事責任が生じる","少年事件は原則として地方裁判所で審判する"],0,"刑法は14歳。少年院はおおむね12歳。原則家庭裁判所。"],
+["少年事件の逆送について正しいものはどれか。",["家庭裁判所から検察官に事件を送致すること","検察官から家庭裁判所に事件を送致すること","地方裁判所から高等裁判所に送ること","少年院から家庭裁判所に戻すこと"],0,"刑事処分相当と判断されたとき。"],
+["司法制度改革に関する出来事を古い順に並べたものはどれか。A 法科大学院の開設　B 司法制度改革推進計画　C 新司法試験の開始　D 裁判員制度の開始",["B→A→C→D","A→B→C→D","B→C→A→D","A→C→B→D"],0,"2002計画→2004法科大学院→2006新司法試験→2009裁判員。"],
+["冤罪事件と再審無罪の年の組合せとして正しいものはどれか。",["免田事件－1983年","足利事件－1989年","島田事件－2010年","袴田事件－2011年"],0,"足利2010、島田1989、袴田2024。"],
+["第二次臨時行政調査会のもとで民営化された公社の組合せとして正しいものはどれか。",["日本専売公社－JR","日本電信電話公社－NTT","日本国有鉄道－JT","日本郵政公社－NTT"],1,"郵政は2007年。"],
+["地方自治の本旨のうち団体自治の説明として正しいものはどれか。",["地域の政治が住民の意思と責任で行われる","地方公共団体が国家の干渉を受けず独立して意思決定する","住民が首長と議員を直接選ぶ","必要な公的サービスの最低水準"],1,"①は住民自治、③は二元代表制、④はシビル・ミニマム。"],
+["直接請求の組合せとして正しいものはどれか。",["条例の制定・改廃－3分の1－選挙管理委員会","議会の解散－50分の1－首長","事務監査－50分の1－監査委員","副知事の解職－3分の1－選挙管理委員会"],2,"条例1/50首長、解散1/3選管、副知事1/3首長。"],
+["財源の分類として正しいものはどれか。",["地方交付税－自主財源・特定財源","国庫支出金－依存財源・特定財源","地方税－依存財源・一般財源","地方債－自主財源・一般財源"],1,"地方税＝自主・一般、交付税＝依存・一般、国庫支出金と地方債＝依存・特定。"],
+["地方分権一括法（1999年）について正しいものはどれか。",["機関委任事務が廃止され、自治事務と法定受託事務に整理された","地方交付税が廃止された","自治事務が廃止された","国と地方の関係が上下関係に改められた"],0,"国と地方は上下から対等の関係へ。"],
+["法定受託事務の例として正しいものはどれか。",["都市計画の決定","病院・薬局の開設許可","パスポートの交付","学級編成基準の設定"],2,"国政選挙・パスポート・生活保護・戸籍。他は自治事務。"],
+["三位一体の改革の内容として誤っているものはどれか。",["国庫支出金（補助金）の削減","国から地方への税源の移譲","地方交付税の見直し","機関委任事務の創設"],3,"機関委任事務は1999年に廃止された。"]
+];
+const M="①②③④",f=document.getElementById('quiz'),out=document.getElementById('out');
+f.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p>問${i+1}　${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="a${i}" value="${j}"><span>${M[j]} ${o}</span></label>`).join('')}</div><div class="exp" hidden></div></div>`).join('');
+f.addEventListener('submit',e=>{e.preventDefault();let s=0,miss=[];
+ Q.forEach((q,i)=>{const sel=f.querySelector(`input[name=a${i}]:checked`),box=document.getElementById('q'+i),labs=box.querySelectorAll('label'),ex=box.querySelector('.exp');
+  labs.forEach(l=>l.classList.remove('ok','ng'));labs[q[2]].classList.add('ok');
+  const v=sel?+sel.value:-1;if(v===q[2])s++;else{miss.push(i+1);if(v>=0)labs[v].classList.add('ng')}
+  ex.hidden=false;ex.textContent=`正解 ${M[q[2]]}：${q[3]}`});
+ out.innerHTML=`<span class="score">${s}</span> / ${Q.length}`+(miss.length?`　<span class="mute">見直し：問${miss.join('・')}</span>`:'　満点！')});
+document.getElementById('reset').onclick=()=>{f.reset();f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ng'));f.querySelectorAll('.exp').forEach(x=>x.hidden=true);out.textContent='全問選んでから採点しよう';document.getElementById('q0').scrollIntoView({behavior:'smooth'})};
+
+const R=[
+["憲法76条2項が特別裁判所の設置を禁止しているのはなぜか。","すべての国民が平等に、通常の裁判所で公正な裁判を受けられるようにするため。戦前の皇室裁判所・軍法会議のように、特定の人や事件だけを別の裁判所で裁くことを防ぐ。","平等・公正な裁判／戦前の特別裁判所"],
+["付随的違憲審査制と抽象的違憲審査制の違いを説明しなさい。","付随的違憲審査制は具体的な事件の解決の過程で法令の違憲性を審査する方式（日本・アメリカ）。抽象的違憲審査制は憲法裁判所が具体的な事件と関係なく法令を審査する方式（ドイツなど）。","具体的な事件の有無／憲法裁判所／国名"],
+["統治行為論とは何か。例を1つ挙げて説明しなさい。","高度に政治的な問題は、選挙で選ばれていない裁判所が判断すべきでなく、国会や内閣の判断に任せるという考え方。砂川事件（日米安保条約）や苫米地事件（7条解散）で用いられた。","高度に政治的／選挙の洗礼を受けない司法／砂川・苫米地"],
+["陪審制と参審制の違いを、市民の役割に注目して説明しなさい。","陪審制では市民（陪審員）が裁判官から独立して有罪・無罪の事実認定だけを行い、量刑は裁判官が決める。参審制では市民が裁判官と一緒に事実認定と量刑判断の両方を行う。","事実認定のみ／事実認定と量刑／英米・独仏"],
+["検察審査会による強制起訴の手続きを説明しなさい。","検察審査会が起訴相当の議決（8人以上）を出しても検察官が再び不起訴とした場合、再審査で11人中8人以上が起訴議決をすると、裁判所が指定した弁護士が必ず起訴する。","起訴相当／2度目の審査／8人以上／指定弁護士"],
+["地方財政が「三割自治」と呼ばれる理由を説明しなさい。","地方公共団体は国全体の支出の約7割を担っているのに、地方税などの自主財源は約3〜4割しかなく、地方交付税や国庫支出金など国からの依存財源に頼っているため。","支出7割／自主財源3〜4割／依存財源"],
+["地方分権一括法で機関委任事務が廃止された意義を説明しなさい。","地方公共団体を国の下部組織として扱う機関委任事務が廃止され、自治事務と法定受託事務に整理されたことで、国と地方の関係が上下関係から対等な関係になった。","下部組織／自治事務・法定受託事務／対等"],
+["三位一体の改革の3つの内容と、その問題点を1つ書きなさい。","国庫支出金（補助金）の削減、国から地方への税源移譲、地方交付税の見直しを同時に行った改革。問題点として、財源の豊かな自治体と貧しい自治体の間で地域間格差が広がるおそれがある。","補助金削減・税源移譲・交付税見直し／地域間格差"],
+["裁判員制度が導入された目的を説明しなさい。","国民が刑事裁判に参加することで、国民の感覚を裁判に反映させ、司法に対する国民の理解と信頼を高め、国民に開かれた司法を実現するため。","国民に開かれた司法／国民の感覚／理解と信頼"],
+["免田事件のような冤罪が生まれる原因を、プリントの内容をもとに説明しなさい。","時間の経過で証拠が散逸し信頼性が低下することに加え、拷問や脅迫による自白の強要、証拠品の破棄など、自白を重視した捜査が冤罪を生んだ。","自白の強要／証拠の散逸・破棄／再審"]
+];
+document.getElementById('ronList').innerHTML=R.map((r,i)=>`<div class="ron"><b>論述${i+1}　${r[0]}</b><textarea id="ron${i}" aria-label="論述${i+1}の解答欄" placeholder="ここに書いてみよう（保存はされません）"></textarea><details><summary>解答例を見る</summary><div class="model"><b>解答例：</b>${r[1]}<div class="kw">必ず入れたいキーワード：${r[2]}</div></div></details></div>`).join('');
+
+const btns=[document.getElementById('rs'),document.getElementById('rs2')];
+btns.forEach(b=>b.onclick=()=>{const on=document.body.classList.toggle('redsheet');btns.forEach(x=>x.setAttribute('aria-pressed',on));document.querySelectorAll('.k.open').forEach(k=>k.classList.remove('open'))});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&document.body.classList.contains('redsheet'))k.classList.toggle('open')});
+}
+</script>
