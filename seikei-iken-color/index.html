@@ -38,6 +38,14 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:22px;margin:34px 0 12px}
 .trap{border-radius:12px;padding:10px 14px;background:light-dark(#fdeaea,#3a1d1f);margin-bottom:8px}
 .trap s{color:var(--mute)}
 .mute{color:var(--mute);font-size:14px}
+.cmp{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr));gap:4px;font-size:15px}
+.cmp>div{padding:8px 9px;border-radius:8px}
+.cmp small{display:block;font-size:12px;color:var(--mute)}
+.cmp .hd{font-weight:900;text-align:center;border:2px solid;line-height:1.35}
+.cmp .hd:first-child{border:0}
+.cmp .lb{font-weight:700;background:light-dark(#f2f3f6,#1d1f25)}
+.eqc{background:var(--eqS)}.frc{background:var(--frS)}.otc{background:var(--otS)}
+@media(max-width:600px){.cmp{font-size:13px;gap:3px}.cmp>div{padding:6px 5px}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.c{grid-template-columns:3.6em minmax(0,1fr)}.c .p{grid-column:2;text-align:left}}
 </style>
 <main>
@@ -85,9 +93,37 @@ h1{font-size:clamp(28px,6vw,40px)}h2{font-size:22px;margin:34px 0 12px}
  <div class="box ot"><b>参政権・請求権</b>郵便法＝国家賠償請求権<br>在外選挙権＝選挙権<br>国民審査法＝国民審査権</div>
 </div>
 
-<h2>⑤ ひっかけ注意</h2>
+<h2>⑤ 各国の裁判制度（市民が裁判に参加するしくみ）</h2>
+<div class="legend" style="margin:0 0 12px"><span class="lg eq">日本・裁判員制</span><span class="lg fr">ドイツ・参審制</span><span class="lg ot">アメリカ・陪審制</span></div>
+<div class="cmp">
+ <div class="hd"></div><div class="hd eq">日本<br>裁判員制</div><div class="hd fr">ドイツ<br>参審制</div><div class="hd ot">アメリカ<br>陪審制</div>
+ <div class="lb">市民の人数</div><div class="eqc"><span class="r">6人</span>＋裁判官3人<small>（1人＋4人の場合も）</small></div><div class="frc"><span class="r">2人</span></div><div class="otc"><span class="r">12人</span></div>
+ <div class="lb">選び方</div><div class="eqc">くじ（無作為抽出）<small>選挙権のある18歳以上</small></div><div class="frc"><span class="r">政党などの推薦</span></div><div class="otc">くじ（無作為抽出）</div>
+ <div class="lb">任期</div><div class="eqc">1つの事件だけ</div><div class="frc"><span class="r">4年</span>（再任できる）</div><div class="otc">1つの事件だけ</div>
+ <div class="lb">有罪・無罪<small>（事実認定）</small></div><div class="eqc">裁判官と<span class="r">いっしょに</span></div><div class="frc">裁判官と<span class="r">いっしょに</span></div><div class="otc">裁判官から<span class="r">独立して市民だけで</span></div>
+ <div class="lb">刑の重さ<small>（量刑）</small></div><div class="eqc">裁判官と<span class="r">いっしょに</span></div><div class="frc">裁判官と<span class="r">いっしょに</span></div><div class="otc">市民は<span class="r">しない</span><small>裁判官が決める</small></div>
+ <div class="lb">評決</div><div class="eqc"><span class="r">過半数</span><small>裁判官・裁判員 各1人以上をふくむ</small></div><div class="frc"><span class="r">3分の2以上</span></div><div class="otc"><span class="r">全員一致</span></div>
+ <div class="lb">発達した国</div><div class="eqc">2009年5月21日〜</div><div class="frc">ドイツ・フランス</div><div class="otc">イギリス・アメリカ</div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box eq"><b>日本の裁判員制度のポイント</b>
+  ・対象は<span class="r">重大な刑事事件の第一審</span>だけ（<span class="r">民事は対象外</span>）<br>
+  ・例：殺人など<br>
+  ・<span class="r">守秘義務</span>あり（違反は拘禁刑・罰金）<br>
+  ・しくみは<span class="r">参審制に近い</span></div>
+ <div class="box ot"><b>見分け方</b>
+  ・<span class="r">陪審制</span>＝市民が<b style="display:inline;font-size:inherit">独立</b>して有罪・無罪だけ決める（英・米）<br>
+  ・<span class="r">参審制</span>＝市民が裁判官と<b style="display:inline;font-size:inherit">いっしょに</b>事実認定も量刑も（独・仏）<br>
+  ・陪審制は日本でも戦前に一時期おこなわれた</div>
+</div>
+<p class="mute">人数・任期などの数字はプリントの表（ドイツ・アメリカの例）に合わせています。</p>
+
+<h2>⑥ ひっかけ注意</h2>
 <div class="trap"><s>薬事法 ＝ 法の下の平等</s> → 正しくは <span class="r">職業選択の自由</span></div>
 <div class="trap"><s>森林法 ＝ 表現の自由</s> → 正しくは <span class="r">財産権</span></div>
 <div class="trap"><s>違憲審査権は最高裁だけ</s> → <span class="r">下級裁判所にもある</span></div>
 <div class="trap"><s>日本は抽象的違憲審査制</s> → 日本は <span class="r">付随的</span></div>
+<div class="trap"><s>裁判員は民事裁判にも参加する</s> → <span class="r">重大な刑事事件の第一審だけ</span></div>
+<div class="trap"><s>陪審制は市民が量刑も決める</s> → 量刑は<span class="r">裁判官</span>（いっしょに決めるのは参審制）</div>
+<div class="trap"><s>陪審制はドイツで発達</s> → 陪審制は<span class="r">英・米</span>、参審制が<span class="r">独・仏</span></div>
 </main>
