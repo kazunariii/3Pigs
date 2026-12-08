@@ -1,0 +1,93 @@
+<title>違憲審査 色分けまとめ</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121317);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b606b,#a3a8b3);--line:light-dark(#dfe2e8,#2d3038);
+--red:light-dark(#d42a2a,#ff7070);
+--eq:light-dark(#1f5fd6,#7fa8ff);--eqS:light-dark(#e7effd,#18233d);
+--fr:light-dark(#148a45,#5fd38f);--frS:light-dark(#e5f6ec,#15301f);
+--re:light-dark(#8a3fc7,#c79bff);--reS:light-dark(#f2e9fb,#2a1d3a);
+--ot:light-dark(#c46a00,#ffb35c);--otS:light-dark(#fdf0df,#33240f);
+--gy:light-dark(#0f8b8d,#5fd0d2);--gyS:light-dark(#e2f5f5,#123030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "BIZ UDPGothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px max(16px,4vw) 48px}
+h1,h2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;line-height:1.25;margin:0}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:22px;margin:34px 0 12px}
+.r{color:var(--red);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.lg{border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;border:2px solid}
+.eq{color:var(--eq);border-color:var(--eq);background:var(--eqS)}
+.fr{color:var(--fr);border-color:var(--fr);background:var(--frS)}
+.re{color:var(--re);border-color:var(--re);background:var(--reS)}
+.ot{color:var(--ot);border-color:var(--ot);background:var(--otS)}
+.gy{color:var(--gy);border-color:var(--gy);background:var(--gyS)}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.k{border-color:var(--red)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border-radius:12px;padding:12px 14px;border:2px solid}
+.box b{display:block;font-size:18px}
+.cases{display:grid;gap:8px}
+.c{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,9.5em);gap:10px;align-items:center;border-radius:10px;padding:9px 12px;border-left:8px solid}
+.c .y{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.c .n{font-weight:700}
+.c .p{font-weight:700;text-align:right}
+.c.eq{border-color:var(--eq)}.c.fr{border-color:var(--fr)}.c.re{border-color:var(--re)}.c.ot{border-color:var(--ot)}
+.c .p{color:inherit}
+.trap{border-radius:12px;padding:10px 14px;background:light-dark(#fdeaea,#3a1d1f);margin-bottom:8px}
+.trap s{color:var(--mute)}
+.mute{color:var(--mute);font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.c{grid-template-columns:3.6em minmax(0,1fr)}.c .p{grid-column:2;text-align:left}}
+</style>
+<main>
+<h1>違憲審査 色分けまとめ</h1>
+<p class="mute">赤字＝テストに書く言葉。違憲判決は「侵された権利」ごとに色を分けています。</p>
+<div class="legend"><span class="lg eq">平等</span><span class="lg fr">自由・財産</span><span class="lg re">宗教（政教分離）</span><span class="lg ot">参政権・請求権</span><span class="lg gy">しくみ・考え方</span></div>
+
+<h2>① 違憲審査権の基本</h2>
+<div class="card k"><b>憲法81条</b>：最高裁判所は、一切の法律・命令・規則・処分が憲法に適合するかしないかを決定する権限を有する <span class="r">終審裁判所</span> である。</div>
+<div class="row">
+ <div class="box gy"><b>付随的違憲審査制</b>＝司法審査制<br>具体的な事件の裁判の中で審査<br><span class="r">アメリカ・日本</span></div>
+ <div class="box ot"><b>抽象的違憲審査制</b>＝憲法裁判所制<br>事件がなくても法令を審査<br><span class="r">ドイツ・フランス</span></div>
+</div>
+<div class="card" style="margin-top:12px">違憲審査権は <span class="r">下級裁判所にもある</span>（最高裁だけではない）<br>日本の最高裁の特徴＝<span class="r">司法消極主義</span>（違憲判断に慎重）</div>
+
+<h2>② 統治行為論</h2>
+<div class="card gy" style="border-width:2px">高度に政治的な問題は、選挙で選ばれていない裁判所ではなく、国会・内閣が判断すべき → 裁判所は判断しない</div>
+<div class="row">
+ <div class="box gy"><b class="r">砂川事件</b>日米安保条約</div>
+ <div class="box gy"><b class="r">苫米地（とまべち）事件</b>7条による衆議院の解散</div>
+</div>
+
+<h2>③ 違憲判決一覧（判決 → 侵された権利）</h2>
+<div class="cases">
+ <div class="c eq"><span class="y">1973</span><span class="n">尊属殺人重罰規定</span><span class="p eq" style="background:none;border:0">法の下の平等</span></div>
+ <div class="c fr"><span class="y">1975</span><span class="n">薬事法距離制限</span><span class="p fr" style="background:none;border:0">職業選択の自由</span></div>
+ <div class="c eq"><span class="y">76・85</span><span class="n">衆議院議員定数</span><span class="p eq" style="background:none;border:0">法の下の平等</span></div>
+ <div class="c fr"><span class="y">1987</span><span class="n">森林法共有林分割制限</span><span class="p fr" style="background:none;border:0">財産権</span></div>
+ <div class="c re"><span class="y">1997</span><span class="n">愛媛玉串料訴訟</span><span class="p re" style="background:none;border:0">政教分離</span></div>
+ <div class="c ot"><span class="y">2002</span><span class="n">郵便法免責規定</span><span class="p ot" style="background:none;border:0">国家賠償請求権</span></div>
+ <div class="c ot"><span class="y">2005</span><span class="n">在外日本人選挙権制限</span><span class="p ot" style="background:none;border:0">選挙権</span></div>
+ <div class="c eq"><span class="y">2008</span><span class="n">国籍法</span><span class="p eq" style="background:none;border:0">法の下の平等</span></div>
+ <div class="c re"><span class="y">2010</span><span class="n">砂川市空知太（そらちぶと）神社</span><span class="p re" style="background:none;border:0">政教分離</span></div>
+ <div class="c eq"><span class="y">2013</span><span class="n">民法（非嫡出子の相続分）</span><span class="p eq" style="background:none;border:0">法の下の平等</span></div>
+ <div class="c eq"><span class="y">2015</span><span class="n">民法（女性の再婚禁止期間）</span><span class="p eq" style="background:none;border:0">両性の平等</span></div>
+ <div class="c ot"><span class="y">2022</span><span class="n">国民審査法（在外日本人）</span><span class="p ot" style="background:none;border:0">国民審査権</span></div>
+</div>
+<p class="mute">プリントのメモ：旧警備業法の欠格条項の違憲判決も。参考：2024年 旧優生保護法も違憲判決。</p>
+
+<h2>④ 色でまとめて覚える</h2>
+<div class="row">
+ <div class="box eq"><b>平等（いちばん多い）</b>尊属殺人・議員定数・国籍法・非嫡出子・再婚禁止期間</div>
+ <div class="box fr"><b>自由・財産</b>薬事法＝職業選択の自由<br>森林法＝財産権</div>
+ <div class="box re"><b>宗教（政教分離）</b>愛媛玉串料・空知太神社</div>
+ <div class="box ot"><b>参政権・請求権</b>郵便法＝国家賠償請求権<br>在外選挙権＝選挙権<br>国民審査法＝国民審査権</div>
+</div>
+
+<h2>⑤ ひっかけ注意</h2>
+<div class="trap"><s>薬事法 ＝ 法の下の平等</s> → 正しくは <span class="r">職業選択の自由</span></div>
+<div class="trap"><s>森林法 ＝ 表現の自由</s> → 正しくは <span class="r">財産権</span></div>
+<div class="trap"><s>違憲審査権は最高裁だけ</s> → <span class="r">下級裁判所にもある</span></div>
+<div class="trap"><s>日本は抽象的違憲審査制</s> → 日本は <span class="r">付随的</span></div>
+</main>
