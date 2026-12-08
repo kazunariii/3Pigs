@@ -1,0 +1,236 @@
+<title>政経 期末直前模試</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: the night-before mock exam
+   IDEA the school's printed exam paper (大問, passages with lettered blanks) with a red-pen grading pass
+   PICTURE the exam sheet itself: passages with boxed blanks and answer rows, graded in red in place
+   COLOUR white paper, black ink, teacher red for marks, green for correct, blue for structure
+   TYPE Zen Kaku Gothic New 900 headings + BIZ UDPGothic body
+   LAYOUT title + scoreboard strip, then 大問 cards in one column; sticky bottom bar with timer and 採点 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b606b,#a3a8b3);
+--line:light-dark(#d9dce3,#2d3038);--red:light-dark(#d42a2a,#ff6f6f);--redS:light-dark(#fdeaea,#3a1d1f);
+--blue:light-dark(#1f4fd1,#86a8ff);--blueS:light-dark(#e8eefd,#1b2440);--panel:light-dark(#f6f7f9,#1a1c22);
+--grn:light-dark(#178a43,#5fd38f);--grnS:light-dark(#e6f6ec,#173322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "BIZ UDPGothic","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:900;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}
+h2{font-size:clamp(21px,3vw,26px)}
+p{margin:0 0 10px}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.mute{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--ink);background:var(--bg)}
+.cell b{display:block;font:900 22px/1.2 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.cell span{font-size:12px;color:var(--mute);display:block}
+.cell.tot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cell.tot span{color:inherit;opacity:.8}
+.dai{border:2px solid var(--ink);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.dai>header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--panel)}
+.dai>header .pts{font-size:14px;color:var(--mute);white-space:nowrap}
+.dai>header .pts b{color:var(--red);font-size:18px}
+.passage{padding:14px 16px;border-bottom:1px solid var(--line);line-height:2.05}
+.bl{display:inline-block;min-width:3.4em;border:1.5px solid var(--ink);border-radius:4px;padding:0 6px;margin:0 2px;line-height:1.5;font-weight:700;text-align:center;background:var(--bg)}
+.items{padding:6px 16px 14px}
+.it{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.lab{font:900 16px/2.4 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.q{font-weight:700;margin-bottom:6px}
+input[type=text]{width:min(100%,22em);font:16px/1.4 inherit;font-family:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opts label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;min-height:44px}
+.opts input{margin-top:6px;flex:none}
+.opts label.ok{border-color:var(--grn);background:var(--grnS)}
+.opts label.ng{border-color:var(--red);background:var(--redS)}
+.res{margin-top:6px;font-size:15px}
+.res[hidden]{display:none!important}
+.mark{font:900 20px/1 "Zen Kaku Gothic New",sans-serif;margin-right:6px}
+.mark.o{color:var(--grn)}.mark.x{color:var(--red)}
+.res .ans{color:var(--red);font-weight:700}
+.res .exp{color:var(--mute);font-size:14px;display:block}
+.fix{margin-left:8px;font:700 13px/1 inherit;font-family:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 8px;cursor:pointer}
+.it.o input[type=text]{border-color:var(--grn);background:var(--grnS)}
+.it.x input[type=text]{border-color:var(--red);background:var(--redS)}
+textarea{width:100%;min-height:96px;font:16px/1.6 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kw span{border-radius:999px;padding:1px 10px;font-size:13px;border:1px solid var(--line)}
+.kw span.hit{border-color:var(--grn);background:var(--grnS);color:var(--grn);font-weight:700}
+.model{background:var(--panel);border-radius:8px;padding:8px 12px;margin-top:6px}
+.self{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:14px}
+.self button{min-width:44px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.self button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:2px solid var(--ink);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.btn{font:700 15px/1 inherit;font-family:inherit;border:2px solid var(--red);color:var(--red);background:var(--bg);border-radius:10px;padding:11px 14px;cursor:pointer;min-height:44px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.blue{border-color:var(--blue);color:var(--blue)}
+.timer{font:900 22px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.score{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red);white-space:nowrap}
+.retry .it.o{display:none}
+.retry .dai.allok{display:none}
+@media(max-width:700px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:2.4em minmax(0,1fr)}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>政経 期末直前模試</h1>
+  <p class="mute" style="margin-top:8px">範囲：授業プリント8〜18（行政改革・司法・地方自治・地方財政）。中間テストと同じく、空欄に用語を書く問題が中心です。目安50分。書いたら下の「採点する」を押してください。</p>
+  <div class="chips"><span class="chip">記述・記号 51問（各2点）</span><span class="chip">論述 3問（各6点）</span><span class="chip">満点120点</span></div>
+  <div class="board" id="board"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="paper"></div>
+<p class="mute">採点は文字の一致で判定します。送りがなの違いなどで×になったときは、答えを確かめてから「○にする」を押してください。論述は、キーワードと解答例を見て自分で採点します。入力内容はこの端末に保存されます。</p>
+</main>
+
+<div class="bar"><div class="wrap">
+  <span class="timer" id="timer">50:00</span>
+  <button class="btn blue" type="button" id="tbtn">時間を計る</button>
+  <button class="btn fill" type="button" id="grade">採点する</button>
+  <button class="btn" type="button" id="retry" aria-pressed="false">×だけ表示</button>
+  <button class="btn blue" type="button" id="clear">全部消す</button>
+  <span class="score" id="score"></span>
+</div></div>
+
+<script>
+{
+const D=[
+{t:"大問1 行政改革",pr:"プリント8",
+ ps:"行政改革の目的は、規制緩和など行政の関わる範囲の再検討と、財政赤字の解消である。1981年に発足した［ア］臨時行政調査会は、許認可事務の整理・合理化を進め、日本電信電話公社・日本専売公社・日本国有鉄道の三公社の民営化を答申した。2001年には、橋本政権の決定に従って［イ］が行われ、1府22省庁が1府［ウ］省庁にスリム化された。このとき、総理府にかわり、各省庁より格上の［エ］が新設され、大蔵省は［オ］省と名を変えた。また、中央省庁から現業・サービス部門を切り離すため［カ］の制度が設けられた。その後、［キ］内閣は「聖域なき構造改革」をスローガンに、元官僚の［ク］先であった特殊法人の廃止・民営化を進めた。",
+ it:[
+ ["ア","w","",["第二次","第2次","第二"],"1961年が第一次、1981年が第二次（土光臨調）。"],
+ ["イ","w","",["省庁再編"],"2001年〜。"],
+ ["ウ","w","",["12","十二"],"1府22省庁 → 1府12省庁。"],
+ ["エ","w","",["内閣府"],"政治家主導のため各省より格上。"],
+ ["オ","w","",["財務"],"金融監督の権限は内閣府の外局の金融庁へ。"],
+ ["カ","w","",["独立行政法人"],"1990年代後半の橋本内閣の行政改革の一環。"],
+ ["キ","w","",["小泉"],"「聖域なき構造改革」。"],
+ ["ク","w","",["天下り","天くだり","あまくだり"],"官僚が関係の深い団体・企業に再就職すること。"],
+ ["問1","c","下線部の独立行政法人が特殊法人と異なる点として正しいものはどれか。",["国が公益目的で法律によって設立し運営する","民間と同じように資金調達に国の保証が得られない","NHKやJRAが代表例である","法人税などの納税義務が免除される"],1,"国の保証がない・納税義務がある。NHK・JRAは特殊法人。"]
+ ]},
+{t:"大問2 司法権の独立と裁判所",pr:"プリント9・10",
+ ps:"司法権とは、裁判という形で法に基づいて判断を下し、権利回復の働きをする国家機能である。憲法32条は国民に「［ア］」を保障している。憲法76条1項は「すべて司法権は、［イ］及び法律の定めるところにより設置する下級裁判所に属する」と定め、2項で「［ウ］は、これを設置することができない。行政機関は、［エ］として裁判を行ふことができない」としている。司法権の独立が問われた事件として、大審院長［オ］が政府の圧力から司法権の独立を守った大津事件や、参議院が判決を批判して［カ］権からの独立が問題となった浦和事件がある。また、裁判官は「その［キ］に従ひ独立してその職権を行ひ、この憲法及び法律にのみ拘束される」（76条3項）。",
+ it:[
+ ["ア","w","",["裁判を受ける権利"],"憲法32条。"],
+ ["イ","w","",["最高裁判所"],"下級裁判所＝高裁・地裁・家裁・簡裁。"],
+ ["ウ","w","",["特別裁判所"],"戦前の皇室裁判所・軍法会議・行政裁判所など。例外は弾劾裁判所と議員の資格争訟。"],
+ ["エ","w","",["終審"],"行政委員会の決定に不服なら裁判所に判断を求められる。"],
+ ["オ","w","",["児島惟謙","こじまいけん","こじまこれかた"],"漢字で書けるように。"],
+ ["カ","w","",["立法"],"平賀書簡問題は司法権内部での裁判官の独立。"],
+ ["キ","w","",["良心"],"「憲法及び法律にのみ拘束される」までセットで。"],
+ ["問1","c","簡易裁判所が第一審となった刑事事件の控訴審を担当する裁判所はどれか。",["地方裁判所","高等裁判所","家庭裁判所","最高裁判所"],1,"民事は地方裁判所、刑事は高等裁判所。"],
+ ["問2","c","裁判官の身分保障について誤っているものはどれか。",["下級裁判所の裁判官の任期は10年で、再任できる","最高裁判所と簡易裁判所の裁判官の定年は70歳である","裁判官の報酬は在任中減額されない","内閣は懲戒処分によって裁判官を罷免できる"],3,"罷免は心身の故障・公の弾劾（最高裁は国民審査も）のみ。行政機関は懲戒処分を行えない。"],
+ ["問3","w","60万円以下の金銭の支払いを求める訴えについて、簡易裁判所で原則その日のうちに審理を終えて判決を出す制度を何というか。",["少額訴訟制度","少額訴訟"],"2003年の民事訴訟法改正で60万円以下に。"]
+ ]},
+{t:"大問3 違憲審査権と国民の司法参加",pr:"プリント11・12",
+ ps:"憲法81条は、最高裁判所を「一切の法律、命令、規則又は処分が憲法に適合するかしないかを決定する権限を有する［ア］」と定めている。日本の違憲審査制は、具体的な事件の解決の過程で違憲審査を行う［イ］的違憲審査制であり、ドイツなどの［ウ］的違憲審査制とは異なる。最高裁は、日米安保条約が争われた［エ］事件などで、高度に政治的な問題は司法審査の対象外とする［オ］論を用いて憲法判断を回避した。2009年に始まった［カ］制度では、原則として裁判官3人と国民6人が重大な刑事事件の第一審を審理する。また、検察官の不起訴処分の妥当性を有権者11人が審査する［キ］は、2度目の審査で11人中［ク］人以上が起訴議決をすると、裁判所が指定した弁護士によって必ず起訴される［ケ］の仕組みを持つ。",
+ it:[
+ ["ア","w","",["終審裁判所"],"違憲審査権は下級裁判所にもある。"],
+ ["イ","w","",["付随"],"＝司法審査制（アメリカ・日本）。"],
+ ["ウ","w","",["抽象"],"＝憲法裁判所制（ドイツ・フランス）。"],
+ ["エ","w","",["砂川"],"苫米地事件（7条解散）も統治行為論。"],
+ ["オ","w","",["統治行為"],"司法消極主義の表れ。"],
+ ["カ","w","",["裁判員"],"裁判員は選挙権のある18歳以上からくじで選ぶ。"],
+ ["キ","w","",["検察審査会"],"1948年設置。"],
+ ["ク","w","",["8","八"],"起訴相当も起訴議決も8人以上。"],
+ ["ケ","w","",["強制起訴"],"例：明石花火大会歩道橋事故、JR福知山線脱線事故。"],
+ ["問1","c","最高裁判所の違憲判決と、その根拠となった憲法上の権利・原則の組合せとして正しいものはどれか。",["薬事法距離制限違憲判決－法の下の平等","愛媛玉串料訴訟－政教分離","尊属殺人重罰規定違憲判決－職業選択の自由","森林法共有林分割制限違憲判決－表現の自由"],1,"薬事法＝職業選択の自由、尊属殺人＝法の下の平等、森林法＝財産権。"],
+ ["問2","c","陪審制の説明として正しいものはどれか。",["ドイツやフランスで発達した制度である","市民が裁判官と共に事実認定と量刑判断を行う","市民が裁判官から独立して有罪・無罪の事実認定を行い、量刑は裁判官が判断する","市民の参加者は政党などの推薦で選ばれ、任期は4年である"],2,"①②④は参審制。陪審制は英・米、12人、全員一致。"]
+ ]},
+{t:"大問4 冤罪・少年法・司法制度改革",pr:"プリント13・14",
+ ps:"無実の人が有罪とされる［ア］は重大な人権侵害である。1948年に熊本県で起きた［イ］事件では、死刑確定後に再審が行われ、1983年に無罪が確定した。2000年には、犯罪被害者の権利を保護するため［ウ］法が制定された。少年法は「少年保護」を目指す法律だが、2000年から数度の［エ］化が進められ、刑事罰の適用年齢は「16歳以上」から「［オ］歳以上」に引き下げられた。2021年の改正では、18歳・19歳の者を「［カ］」と位置づけた。また、2002年の司法制度改革推進計画では、法曹人口の拡大のため、2004年に［キ］（＝ロースクール）が設置された。",
+ it:[
+ ["ア","w","",["冤罪"],"証拠の散逸や自白の強要が原因に。"],
+ ["イ","w","",["免田"],"財田川・松山（1984）、島田（1989）、足利（2010）、布川（2011）、袴田（2024）。"],
+ ["ウ","w","",["犯罪被害者保護"],"意見陳述、傍聴への配慮など。"],
+ ["エ","w","",["厳罰"],"刑法は14歳以上に刑事責任。"],
+ ["オ","w","",["14","十四"],"少年院送致はおおむね12歳以上（2007年）。"],
+ ["カ","w","",["特定少年"],"起訴されると推知報道（実名報道）の規制が解除。"],
+ ["キ","w","",["法科大学院"],"2006年に新司法試験。"],
+ ["問1","c","2007年の改正で引き下げられた、少年院送致の年齢の下限はどれか。",["おおむね10歳以上","おおむね12歳以上","14歳以上","16歳以上"],1,"14歳以上 → おおむね12歳以上。"],
+ ["問2","c","次の出来事を古い順に並べたものはどれか。A 法科大学院の開設　B 司法制度改革推進計画の決定　C 新司法試験の開始　D 裁判員制度の開始",["A→B→C→D","B→C→A→D","B→A→C→D","A→C→B→D"],2,"2002計画 → 2004法科大学院 → 2006新司法試験 → 2009裁判員。"]
+ ]},
+{t:"大問5 地方自治と地方財政",pr:"プリント15〜18",
+ ps:"イギリスの［ア］は「地方自治は民主主義の学校である」と述べた。憲法92条は、地方公共団体の組織・運営を「［イ］」に基づいて法律で定めるとしており、これは国家から独立して意思決定する［ウ］自治と、住民の意思と責任による住民自治からなる。地方議会が首長の不信任決議をするには、議員の3分の2以上が出席し、その［エ］以上の賛成が必要である。住民には直接請求権があり、条例の制定・改廃を請求するには、有権者の［オ］以上の署名を集めて［カ］に請求する。地方財政は、支出に比べて自主財源が少ないため「［キ］」とよばれてきた。1999年の［ク］法によって、国が地方公共団体を下部組織として扱う［ケ］事務が廃止された。",
+ it:[
+ ["ア","w","",["ブライス"],"『近代民主政治』。トクヴィル（仏）は『アメリカの民主政治』。"],
+ ["イ","w","",["地方自治の本旨"],"＝団体自治＋住民自治。"],
+ ["ウ","w","",["団体"],"住民自治は地域住民の意思と責任。"],
+ ["エ","w","",["4分の3","3/4","四分の三"],"出席3分の2・賛成4分の3。再不信任は過半数。"],
+ ["オ","w","",["50分の1","1/50","五十分の一"],"イニシアティブ。事務監査も50分の1。"],
+ ["カ","w","",["首長"],"首長が議会にかけて結果を公表する。"],
+ ["キ","w","",["三割自治","3割自治"],"自主財源は約4割（プリント）。"],
+ ["ク","w","",["地方分権一括"],"475本の法律を改正。"],
+ ["ケ","w","",["機関委任"],"自治事務と法定受託事務に整理された。"],
+ ["問1","c","地方財源の分類として正しいものはどれか。",["地方交付税－依存財源・一般財源","国庫支出金－自主財源・特定財源","地方税－依存財源・特定財源","地方債－自主財源・一般財源"],0,"地方税＝自主・一般、国庫支出金と地方債＝依存・特定。"],
+ ["問2","c","法定受託事務の例として正しいものはどれか。",["都市計画の決定","パスポートの交付","病院・薬局の開設許可","学級編成基準の設定"],1,"他は自治事務。国政選挙・生活保護・戸籍も法定受託事務。"],
+ ["問3","c","議会の解散請求（リコール）について正しいものはどれか。",["有権者の50分の1以上の署名で首長に請求する","有権者の3分の1以上の署名で選挙管理委員会に請求し、住民投票で過半数の同意があれば解散する","有権者の3分の1以上の署名で首長に請求し、議会にかける","有権者の50分の1以上の署名で監査委員に請求する"],1,"副知事・副市町村長の解職は首長に請求し議会にかける。"]
+ ]},
+{t:"大問6 論述",pr:"自己採点（各6点）",ps:"",
+ it:[
+ ["問1","r","裁判官の身分保障が手厚く定められている理由を、「司法権の独立」という語を用いて説明しなさい。",["司法権の独立","圧力","公正","良心"],"裁判官が国会や内閣など外部からの圧力や干渉を受けずに、良心に従って公正な裁判を行えるようにし、司法権の独立を守るため。"],
+ ["問2","r","地方分権一括法によって機関委任事務が廃止されたことの意義を説明しなさい。",["下部組織","自治事務","法定受託事務","対等"],"国が地方公共団体を下部組織として扱う機関委任事務が廃止され、自治事務と法定受託事務に整理されたことで、国と地方の関係が上下関係から対等な関係になった。"],
+ ["問3","r","検察審査会の議決によって強制起訴が行われるまでの流れを説明しなさい。",["起訴相当","8人","起訴議決","弁護士"],"検察審査会が起訴相当の議決をしても検察官が再び不起訴にした場合、再審査で11人中8人以上が起訴議決をすると、裁判所が指定した弁護士が必ず起訴する。"]
+ ]}
+];
+const M="①②③④",KEY='moshi-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const paper=document.getElementById('paper');
+paper.innerHTML=D.map((d,di)=>`<section class="dai" id="d${di}"><header><h2>${d.t}</h2><span class="pts"><span class="mute">${d.pr}</span>　<b id="p${di}">－</b> 点</span></header>
+${d.ps?`<div class="passage">${esc(d.ps).replace(/［(.)］/g,'<span class="bl">$1</span>')}</div>`:''}
+<div class="items">${d.it.map((x,ii)=>{const id=`${di}_${ii}`;
+ if(x[1]==='w')return `<div class="it" id="i${id}"><span class="lab">${x[0]}</span><div>${x[2]?`<div class="q">${x[2]}</div>`:''}<input type="text" id="a${id}" autocomplete="off" aria-label="${d.t} ${x[0]}"><div class="res" hidden></div></div></div>`;
+ if(x[1]==='c')return `<div class="it" id="i${id}"><span class="lab">${x[0]}</span><div><div class="q">${x[2]}</div><div class="opts">${x[3].map((o,j)=>`<label><input type="radio" name="a${id}" value="${j}"><span>${M[j]} ${o}</span></label>`).join('')}</div><div class="res" hidden></div></div></div>`;
+ return `<div class="it" id="i${id}"><span class="lab">${x[0]}</span><div><div class="q">${x[2]}</div><textarea id="a${id}" aria-label="${d.t} ${x[0]}"></textarea><div class="res" hidden></div></div></div>`;}).join('')}</div></section>`).join('');
+// restore
+D.forEach((d,di)=>d.it.forEach((x,ii)=>{const id=`${di}_${ii}`,v=st['a'+id];if(v==null)return;
+ if(x[1]==='c'){const r=paper.querySelector(`input[name="a${id}"][value="${v}"]`);if(r)r.checked=true}else{document.getElementById('a'+id).value=v}}));
+paper.addEventListener('input',e=>{const el=e.target;const id=(el.id||el.name||'').slice(1);if(!id)return;st['a'+id]=el.value;save()});
+const norm=t=>String(t).normalize('NFKC').replace(/[\s「」『』（）()［］\[\]・、。]/g,'').replace(/[／]/g,'/');
+function stripTail(v){return v.replace(/(臨時行政調査会|制度|事件|法|省|自治|事務|的|論|人|歳|内閣|先|化|権)$/,'')}
+function okW(v,acc){const n=norm(v);if(!n)return false;return acc.some(a=>{const m=norm(a);return n===m||stripTail(n)===m||n===stripTail(m)})}
+function grade(){
+ let tot=0,max=0;const per=[];
+ D.forEach((d,di)=>{let s=0,m=0,allok=true;
+  d.it.forEach((x,ii)=>{const id=`${di}_${ii}`,box=document.getElementById('i'+id),res=box.querySelector('.res');res.hidden=false;
+   if(x[1]==='w'){m+=2;const v=document.getElementById('a'+id).value;let ok=okW(v,x[3])||st['f'+id]===1;
+    box.classList.toggle('o',ok);box.classList.toggle('x',!ok);if(ok)s+=2;else allok=false;
+    res.innerHTML=`<span class="mark ${ok?'o':'x'}">${ok?'○':'×'}</span>正解：<span class="ans">${esc(x[3][0])}</span>${ok?'':`<button class="fix" type="button" data-f="${id}">○にする</button>`}<span class="exp">${esc(x[4])}</span>`}
+   else if(x[1]==='c'){m+=2;const sel=paper.querySelector(`input[name="a${id}"]:checked`),v=sel?+sel.value:-1,ok=v===x[4];
+    const labs=box.querySelectorAll('label');labs.forEach(l=>l.classList.remove('ok','ng'));labs[x[4]].classList.add('ok');if(v>=0&&!ok)labs[v].classList.add('ng');
+    box.classList.toggle('o',ok);box.classList.toggle('x',!ok);if(ok)s+=2;else allok=false;
+    res.innerHTML=`<span class="mark ${ok?'o':'x'}">${ok?'○':'×'}</span>正解：<span class="ans">${M[x[4]]}</span><span class="exp">${esc(x[5])}</span>`}
+   else{m+=6;const v=norm(document.getElementById('a'+id).value),sc=st['r'+id];
+    if(sc!=null)s+=sc;if(sc==null||sc<6)allok=false;
+    box.classList.toggle('o',sc===6);box.classList.toggle('x',sc!=null&&sc<6);
+    res.innerHTML=`<div class="kw">${x[3].map(k=>`<span class="${v.includes(norm(k))?'hit':''}">${esc(k)}</span>`).join('')}</div><div class="model"><b>解答例：</b>${esc(x[4])}</div><div class="self">自己採点：${[0,2,4,6].map(p=>`<button type="button" data-r="${id}" data-p="${p}" class="${sc===p?'on':''}">${p}点</button>`).join('')}</div>`}
+  });
+  document.getElementById('d'+di).classList.toggle('allok',allok);
+  document.getElementById('p'+di).textContent=s;per.push([s,m]);tot+=s;max+=m});
+ st.graded=1;save();board(per,tot,max);
+ document.getElementById('score').textContent=`${tot} / ${max} 点`;
+}
+function board(per,tot,max){const b=document.getElementById('board');
+ b.innerHTML=D.map((d,i)=>`<a class="cell" href="#d${i}"><span>${d.t.split(' ')[0]}</span><b>${per?per[i][0]+'/'+per[i][1]:'－'}</b></a>`).join('')+`<div class="cell tot"><span>合計</span><b>${per?tot+'/'+max:'－/120'}</b></div>`}
+board();
+paper.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){st['f'+f.dataset.f]=1;save();grade();return}
+ const r=e.target.closest('[data-r]');if(r){st['r'+r.dataset.r]=+r.dataset.p;save();grade()}});
+document.getElementById('grade').onclick=()=>{grade();document.getElementById('board').scrollIntoView({behavior:'smooth'})};
+const rb=document.getElementById('retry');rb.onclick=()=>{if(!st.graded)grade();const on=document.body.classList.toggle('retry');rb.setAttribute('aria-pressed',on);rb.textContent=on?'全部表示':'×だけ表示'};
+document.getElementById('clear').onclick=()=>{st={};save();paper.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');paper.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);paper.querySelectorAll('.res').forEach(x=>x.hidden=true);paper.querySelectorAll('.it').forEach(x=>x.classList.remove('o','x'));paper.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ng'));document.querySelectorAll('[id^=p]').forEach(x=>{if(/^p\d$/.test(x.id))x.textContent='－'});document.body.classList.remove('retry');rb.textContent='×だけ表示';document.getElementById('score').textContent='';board();window.scrollTo(0,0)};
+if(st.graded)grade();
+// timer
+let left=50*60,tid=null;const tl=document.getElementById('timer'),tb=document.getElementById('tbtn');
+const show=()=>{const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;tl.textContent=(left<0?'+':'')+m+':'+String(s).padStart(2,'0');tl.style.color=left<=300?'var(--red)':''};
+tb.onclick=()=>{if(tid){clearInterval(tid);tid=null;tb.textContent='再開'}else{tid=setInterval(()=>{left--;show()},1000);tb.textContent='一時停止'}};
+}
+</script>
